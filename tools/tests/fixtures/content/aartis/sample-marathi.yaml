@@ -1,0 +1,19 @@
+# Dummy lines for tests only. This is not an aarti.
+id: sample-marathi
+title: नमूना आरती
+roman_title: Namuna Sample
+aliases: [namunaa]
+deity: ganesha
+language: mr
+script: Deva
+festivals: [sample-festival]
+source: "Test fixture"
+licence: public-domain
+verified: false
+verses:
+  - refrain: true
+    text: |
+      नमूना ओळ एक
+  - refrain: false
+    text: |
+      नमूना ओळ दोन

@@ -1,0 +1,20 @@
+id: karpur-gauram          # stable slug, never renamed
+title: कर्पूरगौरं
+roman_title: Karpur Gauram
+aliases: [karpur gauram karunavataram]
+deity: shiva
+language: sa               # original language
+script: Deva               # script of the master text
+festivals: []
+source: "[fill in: book or page the text was checked against]"
+licence: public-domain     # public-domain | permission | unknown
+verified: false            # true only after the owner proofreads
+verses:
+  - refrain: false
+    text: |
+      कर्पूरगौरं करुणावतारं
+      संसारसारं भुजगेन्द्रहारम्।
+  - refrain: false
+    text: |
+      सदावसन्तं हृदयारविन्दे
+      भवं भवानीसहितं नमामि॥
