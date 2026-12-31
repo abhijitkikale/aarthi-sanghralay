@@ -1,0 +1,36 @@
+id: krishna-ovalu-madangopala
+title: "श्री कृष्णाची आरती"
+roman_title: Ovalu Aarti Madangopala
+aliases: [krishna aarti]
+deity: krishna
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      ओंवाळूं आरती मदनगोपाळा ।
+      श्यामसुंदर गळा वैजयंतीमाळा ॥ धृ॥
+  - refrain: false
+    text: |
+      चरणकमल ज्याचे अति सुकुमार ।
+      ध्वजव्रजाङ्कुश ब्रीदाते तोडर ॥ १॥
+  - refrain: false
+    text: |
+      नाभिकमलीं ज्याचें ब्रह्मयाचें स्थान ।
+      हृदया पदक शोभे श्रीवत्सलांछन ॥ २॥
+  - refrain: false
+    text: |
+      मुखकमल पाहातां सूर्याच्याकोटी ।
+      मोहियेलें मानस कोंदियली दृष्टी ॥ ३॥
+  - refrain: false
+    text: |
+      जडितमुगुट ज्याच्या देदीप्यमान ।
+      तेणें तेजें कोंदलें अवघे त्रिभुवन ॥ ४॥
+  - refrain: false
+    text: |
+      एका जनार्दनीं देखियेले रूप ।
+      रूप पाहों जातां झालेसें तद्रूप ॥ ५॥

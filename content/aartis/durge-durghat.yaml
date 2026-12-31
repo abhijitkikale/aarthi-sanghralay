@@ -1,0 +1,34 @@
+id: durge-durghat
+title: "दुर्गा आरती"
+roman_title: Durge Durghat Bhari
+aliases: [durga aarti, durge durghat]
+deity: devi
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      दुर्गे दुर्घटभारी तुजवीण संसारी ।
+      अनाथ नाथे अम्बे करुणाविस्तारी ।
+      वारी वारी जन्म मरणांते वारी ।
+      हारी पडलो आता संकट नेवारी ॥ १॥
+  - refrain: true
+    text: |
+      जय देवी जय देवी महिषासुरमथिनि ।
+      सुरवर ईश्वर वरदे तारकसंजीवनी ॥ धृ॥
+  - refrain: false
+    text: |
+      तुजवीण भुवनी पाहता तुज ऐसे नाही ।
+      चारी श्रमले परंतु न बोलवे काही ।
+      साही विवाद करिता पडले प्रवाही ।
+      ते तू भक्तालागी पावसि लवलाही ॥ २॥
+  - refrain: false
+    text: |
+      प्रसन्न वदने प्रसन्न होसी निजदासा ।
+      क्लेशांपासुनी सोडवी तोडी भवपाशा ।
+      अम्बे तुजवाचून् कोण पुरवील् आशा ।
+      नरहरी तल्लीन झाला पदपंकजलेशा ॥ ३॥

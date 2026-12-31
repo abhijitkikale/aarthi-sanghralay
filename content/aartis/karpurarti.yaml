@@ -1,0 +1,18 @@
+id: karpurarti
+title: "कर्पूरारती"
+roman_title: Karpurarti
+aliases: [karpur aarti]
+deity: shiva
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      कर्पूरगौरा । करुणावतारा ।
+      संसारसारा । भुजगेन्द्रहारा ॥
+      सदा रहासी हृदयारविंदीं ।
+      भवा भवानीसह तूज वंदीं ॥

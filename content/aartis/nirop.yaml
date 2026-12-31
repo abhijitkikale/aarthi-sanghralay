@@ -1,0 +1,48 @@
+id: nirop
+title: "निरोप आरती"
+roman_title: Nirop Aarti
+aliases: [nirop aarti]
+deity: other
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जाहलें भजन आम्ही नमितों चरणा । नमितों तव चरणा ।
+      वारुनिया विघ्नें देवा रक्षावे दीना ॥ धृ॥
+  - refrain: false
+    text: |
+      दास तुझे आम्ही देवा तुजलाची ध्यातों । देवा तुजलाची ध्यातों ।
+      प्रेमें करुनियां  देवा गुण तुझे गातों ॥ १॥
+  - refrain: false
+    text: |
+      तरी न्यावी सिद्धी देवा हेची वासना । देवा हेची वासना ।
+      रक्षूनियां सर्वां द्यावी आम्हासी आज्ञा ॥ २॥
+  - refrain: false
+    text: |
+      मागणें तें देवा आतां एकची आहे । आतां एकची आहे ।
+      तरुनियां सकळां आम्हां कृपादृष्टी पाहें ॥ ३॥
+  - refrain: false
+    text: |
+      जेव्हां सर्व आम्ही मिळूं ऐशा या ठाया । ऐशा या ठाया ।
+      प्रेमानंदें लागू तुझी कीर्ती गावया ॥ ४॥
+  - refrain: false
+    text: |
+      सदा ऐशी भक्ती राहो आमुच्या मनीं । आमुच्या मनीं ।
+      हेची देवा तुम्हा असे नित्य विनवणी ॥ ५॥
+  - refrain: false
+    text: |
+      वारुनियां संकटें आतां आमुचीं सारी। आतां आमुची सारी ।
+      कृपेची साउली देवा दीनावरि करीं ॥ ६॥
+  - refrain: false
+    text: |
+      निरंतर आमुची चिंता तुम्हां असावी । चिंता तुम्हा असावी ।
+      सर्वांची लज्जा देवा तुम्ही रक्षावी ॥ ७॥
+  - refrain: false
+    text: |
+      निरोप घेतों आतां आम्हां आज्ञा असावी ।
+      चुकलें आमुचें कांहीं त्याची क्षमा असावी ॥

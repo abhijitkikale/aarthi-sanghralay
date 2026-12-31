@@ -1,0 +1,24 @@
+id: tukaram
+title: "श्रीतुकारामाची आरती"
+roman_title: Aarti Tukarama
+aliases: [tukaram aarti]
+deity: sant
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      आरती तुकारामा । स्वामी सद्गुरुधामा ॥
+      सच्चिदानंद मूर्ती । पाय दाखवी आम्हां ॥ धृ॥
+  - refrain: false
+    text: |
+      राघवें सागरांत । पाषाण तारीले । ।
+      तैसे हे तुकोबाचे । अभंग उदकीं रक्षिले ॥ १॥
+  - refrain: false
+    text: |
+      तुकितां तुलनेसी । ब्रह्म तुकासी आलें ॥
+      म्हणुनी रामेश्वरें । चरणीं मस्तक ठेविलें ॥ २॥

@@ -1,0 +1,28 @@
+id: diparti
+title: "दीपारती"
+roman_title: Diparti
+aliases: [deep aarti]
+deity: vitthala
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय देव जय देव जय पांडुरंगा ।
+      दीपारति ओवाळूं तुजला जिवलगा ॥ धृ॥
+  - refrain: false
+    text: |
+      स्वयंप्रकाशा तूझी सर्वही दीप्ति। ।
+      पूर्णानंद प्राप्त करितां तव भक्ति ॥
+      देहत्रय वाती पाजळोनी प्रीती ।
+      ओवाळितों प्रेमें देवा तुजप्रती ॥ १॥
+  - refrain: false
+    text: |
+      देव तुज पाहता येतो प्रेमपूर ।
+      नाम निरंतर गातां होतो भवपार ॥
+      वाटे तव भक्ती ही प्रियकर ।
+      विष्णुदासा देई अखंड हा वर ॥ २॥

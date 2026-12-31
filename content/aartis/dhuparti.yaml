@@ -1,0 +1,28 @@
+id: dhuparti
+title: "धूपारती"
+roman_title: Dhuparti
+aliases: [dhoop aarti]
+deity: vitthala
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय देव जय देव पंढरीराया ।
+      धूप अर्पीतसें मी भावें तव पायां ॥ धृ॥
+  - refrain: false
+    text: |
+      सोज्ज्वळ अग्निरूप निजतेजोराशी ।
+      अहंभाव धूप कृपें जाळीसी ॥
+      त्याचा आनंद माझे मानसीं ।
+      तव दर्शनमोदें सुख हें सर्वांसी ॥ १॥
+  - refrain: false
+    text: |
+      पूर्णानंद देवा तूं सच्चिदानंदा ।
+      परमात्मा तूं अससी आनंदकंदा ॥
+      पूर्ण करीं तूंची भक्तांच्या छंदा ।
+      अंगीकारुन धूप दे ब्रह्मानंदा ॥ २॥

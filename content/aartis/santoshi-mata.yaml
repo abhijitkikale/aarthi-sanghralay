@@ -1,0 +1,40 @@
+id: santoshi-mata
+title: "श्रीसंतोषीमातेची आरती"
+roman_title: Santoshi Mata Aarti
+aliases: [santoshi aarti]
+deity: devi
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय देवी श्री देवी संतोषी माते ।
+      वंदन भावें माझें तव पदकमलातें ॥ धृ॥
+  - refrain: false
+    text: |
+      श्रीलक्ष्मीदेवी तूं श्रीविष्णूपत्नी ।
+      पावसी भक्तालागीं अति सोप्या यत्नीं ॥
+      जननी विश्वाची तूं जीवन चिच्छक्ती ।
+      शरण तुला मी आलों नुरवी आपत्ती ॥ १॥
+  - refrain: false
+    text: |
+      भृगुवारीं श्रद्धेनें उपास तव करिती ।
+      आंबट कोणी कांहीं अन्न न सेवीती ॥
+      गूळ चण्याचा साधा प्रसाद भक्षीती ।
+      मंगल व्हावें म्हणुनि कथा श्रवण करिती ॥ २॥
+  - refrain: false
+    text: |
+      जे कोणी नरनारी व्रत तव आचरिती ।
+      अनन्य भावें तुजला स्मरुनी प्रार्थीती ॥
+      त्याच्या हांकेला तूं धांवुनिया येअसी ।
+      संतति वैभव कीर्ती धनदौलत देसी ॥ ३॥
+  - refrain: false
+    text: |
+      विश्वाधारे माते प्रसन्न तूं व्हावें ।
+      भवभय हरुनी आम्हां सदैव रक्षावें ॥
+      मनींची इच्छा व्हावी परिपूर्ण सगळी ।
+      म्हणुनी मिलिंदमाधव आरती ओवाळी ॥ ४॥

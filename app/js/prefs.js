@@ -22,3 +22,34 @@ export function writeSize(storage, size) {
 export function stepSize(size, direction) {
   return Math.min(SIZE.max, Math.max(SIZE.min, size + direction * SIZE.step));
 }
+
+// The user's own list: aarti ids in the order they chose.
+const LIST = "aarti.favourites";
+
+export function readFavourites(storage) {
+  try {
+    const list = JSON.parse(storage.getItem(LIST));
+    return Array.isArray(list) ? [...new Set(list.filter((id) => typeof id === "string"))] : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writeFavourites(storage, list) {
+  try {
+    storage.setItem(LIST, JSON.stringify(list));
+  } catch {
+    // not saved; the list still works until the app is closed
+  }
+}
+
+export const toggle = (list, id) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+
+export const merge = (list, extra) => [...new Set([...list, ...extra])];
+
+export function move(list, from, to) {
+  if (to < 0 || to >= list.length || from < 0 || from >= list.length) return list;
+  const next = [...list];
+  next.splice(to, 0, ...next.splice(from, 1));
+  return next;
+}

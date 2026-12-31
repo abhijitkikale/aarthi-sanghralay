@@ -1,0 +1,34 @@
+id: gita-bhagavadgite
+title: "श्रीगीतेची आरती"
+roman_title: Jai Devi Bhagavadgite
+aliases: [gita aarti]
+deity: other
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय देवी जय देवी जय भगवद्गीते ।
+      आरती ओवाळूं तुज वेदमाते ॥ धृ॥
+  - refrain: false
+    text: |
+      सुखकरणी दुखहरणी जननी वेदांची ।
+      अगाध महिमा तुझा नेणे विरंची ॥
+      ते तूं ब्रह्मी होतिस लीन ठायींची ।
+      अर्जुनाचें भावें प्रकट मुखींची ॥ जय ॥ १॥
+  - refrain: false
+    text: |
+      सात शतें श्लोक व्यासोक्तीसार ।
+      अष्टादश अध्याय इतुका विस्तार ॥
+      अर्ध पाद करितां उच्चार ।
+      स्मरणमात्रें त्यांच्या निरसे संसार ॥ जय ॥ २॥
+  - refrain: false
+    text: |
+      काय तुझा पार नेणें मी दीन ।
+      अनन्यभावें तुजला आलों मी शरण ॥
+      सनाथ करीं माये कृपा करून ।
+      बापरखुमादेवीवरदासमान ॥ जय ॥ ३॥

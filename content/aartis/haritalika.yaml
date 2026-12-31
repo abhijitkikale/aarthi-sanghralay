@@ -1,0 +1,36 @@
+id: haritalika
+title: "श्रीहरितालिकेची आरती"
+roman_title: Jai Devi Haritalike
+aliases: [hartalika aarti]
+deity: devi
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जयदेवी हरितालिके । सखी पार्वती अंबिके ॥
+      आरती ओवाळीतें । ज्ञानदीपकळिके ॥ धृ॥
+  - refrain: false
+    text: |
+      हरअर्धांगीं वससी । जासी यज्ञा माहेरासि ॥
+      तेथें अपमान पावसी । यज्ञकुंडींत गुप्त होसी ॥ १॥
+  - refrain: false
+    text: |
+      रिघसी हिमाद्रीच्या पोटी । कन्या होसी तू गोमटी ॥
+      उग्र तपश्चर्या मोठी । आचरसी उठाउठी ॥ २॥
+  - refrain: false
+    text: |
+      तापपंचाग्निसाधनें । धूम्रपानें अधोवदनें ॥
+      केली बहू उपोषणें । शंभु भ्रतारकारणें ॥ ३॥
+  - refrain: false
+    text: |
+      लीला दाखविसी दृष्टी । हें व्रत करिसी लोकांसाठीं ॥
+      पुन्हा वरिसी धूर्जटी । मज रक्षावें संकटीं ॥ ४॥
+  - refrain: false
+    text: |
+      काय वर्णू तव गुण । अल्पमति नारायण ॥
+      मातें दाखवीं चरण । चुकवावें जन्म मरण ॥ ५॥

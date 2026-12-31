@@ -1,0 +1,36 @@
+id: kakad-utha-utha
+title: "कांकड आरती (उठा उठा)"
+roman_title: Kakad Aarti Utha Utha
+aliases: [kankada aarti]
+deity: vitthala
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      उठा उठा हो साधक । साधा आपुलालें हित ॥
+      गेला गेला हा नरदेह । मग कैंचा भगवंत ॥ १॥
+  - refrain: true
+    text: |
+      उठा उठा हो वेगेंसीं । चला जाऊं राऊळासी ॥
+      हरतिल पातकांच्या राशी । कांकड आरती पाहोनी ॥ धृ॥
+  - refrain: false
+    text: |
+      उठोनियां हो पाहाटें । पाहा विठ्ठल उभा विटे ॥
+      चरण तयाचे गोमटे । अमृतदृष्टीं अवलोका ॥ २॥
+  - refrain: false
+    text: |
+      जागें करा रुक्मिणीवरा । देव आहे निजसुरा ॥
+      वेगें निंबलोण करा । दृष्ट होईल तयासी ॥ ३॥
+  - refrain: false
+    text: |
+      पुढें वाजंत्री । ढोल दमामे गर्जती ॥
+      होत कांकड आरती । माझ्या पंढरीरायाची ॥ ४॥
+  - refrain: false
+    text: |
+      सिंहनाद शंख भेरी । गजर होतो महाद्वारीं ॥
+      केशवराज विटेवरी । नामा चरण वंदितो ॥ ५॥

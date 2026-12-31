@@ -1,0 +1,28 @@
+id: dnyaneshwar-dnyanraja
+title: "ज्ञानेश्वर आरती"
+roman_title: Aarti Dnyanraja
+aliases: [dnyaneshwar aarti, gyanraja]
+deity: sant
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      आरती ज्ञानराजा महाकैवल्य तेजा
+      सेविती साधुसन्त मनू वेधला माझा  ॥ १॥ आरती
+  - refrain: false
+    text: |
+      लोपले ज्ञान जगी, हित नेणती कोणी,
+      अवतार पांदुरंग, नाम ठेवीले ज्ञनी ॥ २॥ आरती
+  - refrain: false
+    text: |
+      कनकाचे ताट करी, उभ्या गोपिका नारी,
+      नारद तुम्बरहू, साम गायन करी ॥ ३॥  आरति
+  - refrain: false
+    text: |
+      प्रकट गुह्य बोले, विश्व ब्रह्मची केले,
+      रामा जनार्दनी, पायी टकची ठेले ॥ ४॥ आरति

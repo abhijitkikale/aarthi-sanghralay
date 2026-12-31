@@ -1,0 +1,44 @@
+id: shanidev
+title: "श्रीशनिदेवाची आरती"
+roman_title: Jai Jai Shri Shanideva
+aliases: [shani aarti]
+deity: shani
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय जय श्रीशनिदेवा । पद्मकर शिरीं ठेवा ॥
+      आरती ओवाळितों । मनोभावें करूनी सेवा ॥ धृ॥
+  - refrain: false
+    text: |
+      सूर्यसूता शनिमूर्ती । तुझी अगाध कीर्ती ॥
+      एक मुखें काय वर्णूं । शेषा न चले स्फूर्ती ॥ १॥
+  - refrain: false
+    text: |
+      नवग्रहामाजीं श्रेष्ठ । पराक्रम थोर तुझा ॥
+      ज्यावरी कृपा करिसी । होय रंकाचा राजा ॥ २॥
+  - refrain: false
+    text: |
+      विक्रमासारिखा हो । शककर्ता पुण्यराशी ॥
+      गर्व धरितां शिक्षा केली । बहु छळियलें त्यासी ॥ ३॥
+  - refrain: false
+    text: |
+      शंकराच्या वरदानें । गर्व रावणें केला ॥
+      साडेसाती येतां त्यासी । समूळ नाशासी नेला ॥ ४॥
+  - refrain: false
+    text: |
+      प्रत्यक्ष गुरुनाथा । चमत्कार दावियेला ॥
+      नेऊनी शूलापाशी । पुन्हा सन्मान केला ॥ ५॥
+  - refrain: false
+    text: |
+      ऐसे गुण किती गाऊं । धणी न पुरे गातां ॥
+      कृपा करी दीनावरी । महाराजा समर्था ॥ ६॥
+  - refrain: false
+    text: |
+      दोन्ही कर जोडूनियां । रखमां लीन सदा पायीं ॥
+      प्रसाद हाचि मागे । उदयकाळ सौख्य दावीं ॥ ७॥

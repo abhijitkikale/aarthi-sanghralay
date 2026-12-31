@@ -11,6 +11,13 @@ export function route(hash, content) {
       return { view: "list", deity: id ?? null };
     }
     if (view === "deities" && id === undefined) return { view: "deities" };
+    if (view === "favourites" && id === undefined) return { view: "favourites" };
+    // a list someone sent: only aartis this app has are taken from it
+    if (view === "shared" && id) {
+      const sent = [...new Set(id.split(",").filter(Boolean))].slice(0, 200);
+      const ids = sent.filter((x) => content.aartis.some((a) => a.id === x));
+      return { view: "shared", ids, unknown: sent.length - ids.length };
+    }
   }
   return { view: "home" };
 }
@@ -53,6 +60,16 @@ export function listFor(content, deity) {
     .sort((a, b) => order.get(a.deity) - order.get(b.deity));
 }
 
-// Deities that have a picture in img/deity/.
-export const ART = ["ganesha", "shiva", "vitthala", "datta"];
+// Deities that have a picture in img/deity/, and aartis that have their own.
+export const ART = ["ganesha", "shiva", "vishnu", "rama", "krishna", "vitthala", "datta", "devi", "hanuman", "shani", "sant", "other"];
+export const OWN_ART = ["sainath", "gajanan-maharaj", "dnyaneshwar-dnyanraja", "tukaram", "eknath", "ramdas", "santoshi-mata", "mahalakshmi", "tulsi", "vatsavitri", "gita-bhagavadgite"];
 export const art = (id) => (ART.includes(id) ? `img/deity/${id}.jpg` : null);
+export const artOf = (aarti) => (OWN_ART.includes(aarti.id) ? `img/deity/${aarti.id}.jpg` : art(aarti.deity));
+
+export const shareHash = (ids) => `#/shared/${ids.join(",")}`;
+export const sharedHash = (message) => message.match(/#\/shared\/[a-z0-9,-]+/)?.[0] ?? null;
+
+export function neighbours(ids, id) {
+  const i = ids.indexOf(id);
+  return i < 0 ? null : { prev: ids[i - 1] ?? null, next: ids[i + 1] ?? null, at: i + 1, of: ids.length };
+}

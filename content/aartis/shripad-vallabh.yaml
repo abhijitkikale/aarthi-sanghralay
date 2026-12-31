@@ -1,0 +1,35 @@
+id: shripad-vallabh
+title: "श्रीपादवल्लभाची आरती"
+roman_title: Digambara Shripad Vallabh
+aliases: [shripad vallabh aarti]
+deity: datta
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      दिगंबरा दिगंबरा श्रीपादवल्लभ दिगंबरा ।
+      आरती हे तव चरणी राहो ।
+      आरती हे तव चरणी राहो ॥ नति तति गुरुवरा॥
+      दिग्भिरवेष्टितमंबरमेव प्रत्यग्ब्रह्मेति ।
+      खं ब्रह्मेति श्रुतिरपि वदति ।
+      खं ब्रह्मेति श्रुतिरपि वदति ॥ दिगंबराचेति ॥ १॥
+  - refrain: false
+    text: |
+      दिगवत् चांबरमेव व्यापक पूर्णब्रह्मेति ।
+      सच्चित्सुखघनमायातीत ।
+      सच्चित्सुखघनमायातीत दिगंबरा वदति ॥ २॥
+  - refrain: false
+    text: |
+      श्रीपादवल्लभ नाम प्राप हि नक्रगजेन्द्रमिव ।
+      द्रोपद्यंबरीषचोर ।
+      द्रोपद्यंबरीषचोर ग्रसितद्विजमेव ॥ ३॥
+  - refrain: false
+    text: |
+      दिगंबरा गुरु वासुदेव दत्तस्त्वं ब्रह्म ।
+      कामक्रोधग्रसितं मां लभ ॥
+      कामक्रोध ग्रसितं मां लभ तथैव झटिति वह ॥ ४॥

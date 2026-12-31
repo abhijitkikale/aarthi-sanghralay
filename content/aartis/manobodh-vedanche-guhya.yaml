@@ -1,0 +1,28 @@
+id: manobodh-vedanche-guhya
+title: "मनोबोधाची आरती"
+roman_title: Vedanche Je Guhya
+aliases: [manobodh aarti]
+deity: sant
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      वेदांचें जें गुह्य शास्त्रांचें जें सार ।
+      प्राकृत शब्दांमाजी केला विस्तार ।
+      कर्म उपासना ज्ञान गंभीर ।
+      ज्याच्या मननमात्रें आत्मा गोचर ॥
+      जय देव जय देव जय मनोबोधा ।
+      पंचप्राणें आरति तुज स्वात्मशुद्धा ॥
+      जय देव जय देव ॥
+  - refrain: true
+    text: |
+      दोन शतें पांच श्लोक हे जाण ।
+      श्रवणें अर्थें साधक पावति हे खूण ॥
+      परमार्थासी सुलभ मार्ग हा पूर्ण ।
+      यशवंत सद्गुरु दासाचा प्राण ॥
+      जय देव जय देव ॥

@@ -1,0 +1,28 @@
+id: niranjan
+title: "नीरांजन आरती"
+roman_title: Niranjan Aarti
+aliases: [niranjan aarti]
+deity: other
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      पंचप्राणांचें नीरांजन करुनी ।
+      पंचतत्त्वें वाती परिपूर्ण भरुनी ॥
+      मोहममतेनें समूळ भिजवोनी ।
+      अपरोक्ष प्रकाश दीप पाजळोनी ॥ १॥
+  - refrain: true
+    text: |
+      जय देव जय देव जय नीरांजना ।
+      नीरांजन ओवाळूं तुझिया समचरणा ॥ धृ॥
+  - refrain: false
+    text: |
+      ज्वाला ना काजळी दिवस न राती ।
+      सदोदित प्रकाश भक्तीनें प्राप्ती ॥
+      पूर्णानंदें धालों बोलों मी किती ।
+      उजळों हे शिवराम भावें ओंवाळीती ॥ २॥ ॥ धृ॥

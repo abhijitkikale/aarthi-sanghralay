@@ -1,0 +1,36 @@
+id: kakad-bhaktichiye-poti
+title: "कांकड आरती (भक्तीचिये पोटी)"
+roman_title: Kakad Aarti Bhaktichiye Poti
+aliases: [kankada aarti]
+deity: vitthala
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      भक्तीचिये पोटी बोध कांकडा ज्योती ।
+      पंचप्राण जीवेंभावें ओवाळूं आरती ॥ १॥
+  - refrain: true
+    text: |
+      ओवाळूं आरती माझ्या पंढरीनाथा ।
+      दोन्ही कर जोडूनि चरणीं ठेविला माथा ॥ धृ॥
+  - refrain: false
+    text: |
+      काय महिमा वर्णू आतां सांगणें तें किती ।
+      कोटी ब्रह्महत्या मुख पाहतां जाती ॥ २॥
+  - refrain: false
+    text: |
+      राही रखुमाबाई उभ्या दोन्ही दों बाहीं ।
+      मयूरपिच्छचामरें ढाळिती ठाईंच्या ठाई ॥ ३॥
+  - refrain: false
+    text: |
+      विटेसहित पाय म्हणुनी भावें ओवाळूं ।
+      कोटी रवि शशी दिव्य उगवले हेळू ॥ ४॥
+  - refrain: false
+    text: |
+      तुका म्हणे दीप घेउनी उन्मनींत शोभा ।
+      विटेवरी उभा दिसे लावण्यगाभा ॥ ५॥

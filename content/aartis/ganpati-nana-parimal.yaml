@@ -1,0 +1,34 @@
+id: ganpati-nana-parimal
+title: "आरती (नाना परिमळ)"
+roman_title: Nana Parimal Durva
+aliases: [nana parimal]
+deity: ganesha
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      नाना परिमळ दूर्वा शेंदुर शमिपत्रें ।
+      लाडू मोदक अन्ने परिपूरित पात्रें ॥
+      ऐसें पूजन केल्या बीजाक्षर मंत्रें ।
+      अष्तहि सिद्धि नवनिधि देसी क्षणमात्रें ॥ १॥
+  - refrain: true
+    text: |
+      जय देव जय देव जय मंगलमूर्ती ॥
+      तूझे गुण वर्णाया मज कैंची स्फूर्ती ॥ धृ॥
+  - refrain: false
+    text: |
+      तुझें ध्यान निरंतर जे कोणी करिती ।
+      त्यांची सकलहि पापें विघ्नेंही हरति ॥
+      वाजी वारण शिबिका सेवक सुत युवती ।
+      सर्वहि पावुनि अंतीं भवसागर तरती ॥ जय देव ॥ २॥
+  - refrain: false
+    text: |
+      शरणागत सर्वस्वें भजती तव चरणीं ।
+      कीर्ति तयांची राहे जोंवरि शशि-तरणी ॥
+      त्रैलोक्यीं ते विजयी अद्भुत हे करणी ।
+      गोसावीनंदन रत नामस्मरणीं ॥ जय देव॥ ३॥

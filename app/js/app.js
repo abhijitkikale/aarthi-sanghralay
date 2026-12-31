@@ -1,6 +1,6 @@
-import { route } from "./content.js";
-import { readSize, writeSize, stepSize } from "./prefs.js";
-import { homeView, listView, deitiesView, readerView, icon } from "./views.js";
+import { route, listFor } from "./content.js";
+import { readSize, writeSize, stepSize, readFavourites, writeFavourites } from "./prefs.js";
+import { homeView, listView, deitiesView, readerView, favouritesView, sharedView, icon } from "./views.js";
 import { S } from "./strings.js";
 
 const main = document.getElementById("view");
@@ -15,6 +15,31 @@ try {
 let size = readSize(storage);
 let lock;
 let lastList = "#/list"; // where the reader's back arrow goes
+let favourites = readFavourites(storage);
+const fav = {
+  list: () => favourites,
+  save(list) {
+    favourites = list;
+    writeFavourites(storage, list);
+  },
+};
+
+// The aartis a swipe moves through: those of the screen the reader was opened from.
+function sequence(id) {
+  const [, view, deity] = lastList.split("/");
+  const ids = view === "favourites"
+    ? favourites.filter((x) => content.aartis.some((a) => a.id === x))
+    : listFor(content, deity).map((a) => a.id);
+  // opened from search or a link, or just un-starred: fall back to the full list
+  return ids.includes(id) ? ids : listFor(content, null).map((a) => a.id);
+}
+
+// Turns the page to another aarti. The back button still returns to the list.
+let turning = "";
+function go(id, direction) {
+  turning = direction;
+  location.replace(`#/aarti/${id}`);
+}
 
 const applySize = () => root.style.setProperty("--reader-size", `${size / 16}rem`);
 
@@ -51,17 +76,19 @@ function warn(show) {
 
 function show(moveFocus) {
   const to = route(location.hash, content);
-  if (to.view === "list") lastList = location.hash;
+  if (to.view === "list" || to.view === "favourites") lastList = location.hash;
   const views = {
-    home: () => homeView(content),
-    list: () => listView(content, to.deity),
+    home: () => homeView(content, fav),
+    list: () => listView(content, to.deity, fav),
+    favourites: () => favouritesView(content, fav, redraw),
+    shared: () => sharedView(content, to.ids, to.unknown, fav),
     deities: () => deitiesView(content),
-    reader: () => readerView(content, to.aarti, lastList, changeSize),
+    reader: () => readerView(content, to.aarti, lastList, changeSize, fav, sequence(to.aarti.id), go),
   };
   main.replaceChildren(...views[to.view]());
   main.dataset.view = to.view;
   document.title = to.view === "home" ? S.app : `${main.querySelector("h1").textContent} · ${S.app}`;
-  const tab = { home: "home", list: "aartis", deities: "aartis", reader: "aartis" }[to.view];
+  const tab = { home: "home", list: "aartis", deities: "aartis", reader: "aartis", favourites: "favourites", shared: "favourites" }[to.view];
   for (const link of document.querySelectorAll(".tabs a")) {
     if (link.dataset.tab === tab) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -83,8 +110,39 @@ function tabs() {
     return node;
   };
   document.querySelector(".tabs").replaceChildren(
-    tab("home", S.home, "home", "#/"), tab("note", S.music, "music"), tab("book", S.aartis, "aartis", "#/list"),
-    tab("star", S.favourites, "favourites"), tab("gear", S.settings, "settings"));
+    tab("home", S.home, "home", "#/"), tab("calendar", S.calendar, "calendar"), tab("book", S.aartis, "aartis", "#/list"),
+    tab("star", S.favourites, "favourites", "#/favourites"), tab("gear", S.settings, "settings"));
+}
+
+// Draws the same screen again without losing the place in it.
+function redraw() {
+  const y = window.scrollY;
+  show(false);
+  window.scrollTo(0, y);
+}
+
+// Shows the new screen with a page turning, where the phone can.
+function changed() {
+  const direction = turning;
+  turning = "";
+  if (!direction || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return show(true);
+  root.dataset.turn = direction;
+  window.scrollTo(0, 0);
+  document.startViewTransition(() => show(true)).finished.finally(() => delete root.dataset.turn);
+}
+
+// A sideways swipe on an aarti: leftwards for the next one, rightwards for the one before.
+function swipes() {
+  let from;
+  main.addEventListener("pointerdown", (e) => { from = e.isPrimary && main.dataset.view === "reader" ? [e.clientX, e.clientY] : null; });
+  main.addEventListener("pointercancel", () => { from = null; });
+  main.addEventListener("pointerup", (e) => {
+    if (!from) return;
+    const [dx, dy] = [e.clientX - from[0], e.clientY - from[1]];
+    from = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    main.querySelector(`.turner [aria-label="${dx < 0 ? S.next : S.previous}"]`)?.click();
+  });
 }
 
 async function start() {
@@ -103,7 +161,8 @@ async function start() {
     return;
   }
   show(false);
-  window.addEventListener("hashchange", () => show(true));
+  window.addEventListener("hashchange", changed);
+  swipes();
   // ask again when the app comes back, and on a touch if the phone let the lock go
   for (const event of ["visibilitychange", "pointerup"]) {
     document.addEventListener(event, () => keepAwake(main.dataset.view === "reader"));

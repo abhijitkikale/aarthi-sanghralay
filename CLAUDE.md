@@ -157,7 +157,7 @@ Tamil needs special care, because its basic script lacks several Sanskrit sounds
 1. **Onboarding:** choose preferred language. Explain that it changes Sanskrit texts only.
 2. **Home:** search box, deity and festival filters, aarti list. Each row shows title, deity and language.
 3. **Reader:** title, verses, refrain highlighted, A− and A+ buttons, favourite, auto-scroll. Keep the screen awake while reading.
-4. **Favourites**
+4. **Favourites:** the user's own ordered list (`aarti.favourites`), drag to reorder, shared as a link `#/shared/<ids>` that asks before adding. Swiping in the reader turns to the next or previous aarti of the list it was opened from. Calendar is shown as "Soon"; Music was dropped.
 5. **Settings:** preferred language, text size, content version, sources and licences.
 
 Search matches native script, Roman title and aliases, so `sukhkarta` finds सुखकर्ता. It normalises the query to NFC and ignores zero-width joiners.

@@ -1,0 +1,34 @@
+id: tulsi
+title: "तुळशीची आरती"
+roman_title: Jai Devi Tulasi
+aliases: [tulsi aarti]
+deity: devi
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय देवी जय देवी जय तुळसी ।
+      निजपत्राहुनि लघुतर त्रिभुवन हे तुळिसी ॥ धृ॥
+  - refrain: false
+    text: |
+      ब्रह्मा केवळ मुळीं मध्यें तो शौरी ।
+      अग्रीं शंकर तीर्थें शाखा परिवारीं ॥
+      सेवा करिती भावें सकळहि नरनारी ।
+      दर्शनमात्रें पापें हरती निर्धारीं ॥ १॥
+  - refrain: false
+    text: |
+      शीतळ छाया भूतळव्यापक तूं कैसी ।
+      मंजिरीची बहु आवड कमळारमणासी ॥
+      तव दलविरहित विष्णू राहे उपवासी ।
+      विशेष महिमा तुझा शुभ कार्तिकमासीं ॥ २॥
+  - refrain: false
+    text: |
+      अच्युत माधव केशव पीतांबरधारी ।
+      तुझिया पूजनकाळीं जो हें उच्चारी ॥
+      त्यासी देसी संतति संपति सुखकारी ।
+      गोसावीसुत विनवी मजला तूं तारी ॥ ३॥

@@ -1,0 +1,48 @@
+id: ramchandra-utkat-sadhuni
+title: "श्री रामचंद्राची आरती"
+roman_title: Utkat Sadhuni Shila Setu
+aliases: [ram aarti]
+deity: rama
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      उत्कट साधुनि शिळा सेतु बांधोनी ।
+      लिंगदेह लंकापुर विध्वंसूनी ॥
+      कामक्रोधादिक राक्षस मर्दूनी ।
+      देह अहंभाव रावण निवटोनी ॥ १॥
+  - refrain: true
+    text: |
+      जय देव जय देव निजबोधा रामा ।
+      परमार्थें आरती सद्भावें आरती परिपूर्णकामा ॥ धृ ॥
+  - refrain: false
+    text: |
+      प्रथम सीताशुद्धी हनुमंत गेला ।
+      लंका दहन करुनी अखया मारिला ॥
+      मारिला जंबूमाळी भुवनी त्राहाटीला ।
+      आनंदाची गुढी घेऊनियां आला ॥ जय  ॥ २॥
+  - refrain: false
+    text: |
+      निजबळें निजशक्ति सोडविली सीता ।
+      म्हणूनि येणें झालें अयोध्ये रघुनाथा ॥
+      आनंदें वोसंडे वैराग्य भरता ।
+      आरती घेऊन आली कौसल्या माता ॥ जय  ॥ ३॥
+  - refrain: false
+    text: |
+      अनाहतध्वनी गर्जती अपार ।
+      अठरा पद्में वानर करिती भुभुःकार ॥
+      अयोध्येसी आले दशरथकुमार ।
+      नगरीं होत आहे आनंद थोर ॥ ॥ जय  ॥ ४॥
+  - refrain: true
+    text: |
+      सहज सिंहासनीं राजा रघुवीर ।
+      सोऽहंभावें तया पूजा उपचार ॥
+      सहजांची आरती वाद्यांचा गजर ।
+      माधवदासा स्वामी आठव ना विसर ॥
+      जय देव जय देव निजबोधा रामा ।
+      परमार्थें आरती सद्भावें आरती परिपूर्णकामा ॥ ५॥

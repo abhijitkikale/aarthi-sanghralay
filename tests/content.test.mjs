@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { route, textOf, deitiesWithAartis, listFor, art, ART, headline, search } from "../app/js/content.js";
+import { route, textOf, deitiesWithAartis, listFor, art, ART, headline, search, sharedHash, shareHash, neighbours, artOf, OWN_ART } from "../app/js/content.js";
 
 const marathi = { id: "m", deity: "shiva", language: "mr", texts: { Deva: { title: "म" } } };
 const sanskrit = { id: "s", deity: "devi", language: "sa", texts: { Gujr: { title: "g" }, Deva: { title: "d" } } };
@@ -67,4 +67,33 @@ test("search finds native text, Roman title, alias and deity", () => {
 test("a label line or refrain mark is not part of the name", () => {
   assert.equal(headline(sample("॥ दोहा ॥\nश्रीगुरु चरन")), "श्रीगुरु चरन");
   assert.equal(headline(sample("आरती भुवनसुंदराची ॥ धृ ॥")), "आरती भुवनसुंदराची");
+});
+
+const many = {
+  deities: [{ id: "shiva", name: "Shiva" }],
+  aartis: ["a", "b", "c"].map((id) => sample(id + " ओळ", { id })),
+};
+
+test("a shared list keeps its order, drops unknown and repeated aartis", () => {
+  assert.deepEqual(route("#/shared/c,a,nope,a,%3Cimg%3E", many), { view: "shared", ids: ["c", "a"], unknown: 2 });
+  assert.deepEqual(route("#/shared/", many), { view: "home" });
+  assert.equal(route("#/favourites", many).view, "favourites");
+});
+
+test("a shared link is found inside a pasted message", () => {
+  assert.equal(sharedHash("My list: https://x.github.io/aarthi-sanghralay/#/shared/a,b-2 jai ho"), "#/shared/a,b-2");
+  assert.equal(sharedHash(shareHash(["a", "b"])), "#/shared/a,b");
+  assert.equal(sharedHash("hello"), null);
+});
+
+test("swiping goes to the neighbours in the list and stops at the ends", () => {
+  assert.deepEqual(neighbours(["c", "a", "b"], "a"), { prev: "c", next: "b", at: 2, of: 3 });
+  assert.deepEqual(neighbours(["c", "a"], "c"), { prev: null, next: "a", at: 1, of: 2 });
+  assert.equal(neighbours(["c"], "zz"), null);
+});
+
+test("an aarti with its own picture shows it, otherwise its deity's", () => {
+  assert.equal(artOf({ id: "tukaram", deity: "sant" }), "img/deity/tukaram.jpg");
+  assert.equal(artOf({ id: "x", deity: "sant" }), "img/deity/sant.jpg");
+  for (const id of OWN_ART) assert.ok(existsSync(new URL(`../app/img/deity/${id}.jpg`, import.meta.url)), id);
 });

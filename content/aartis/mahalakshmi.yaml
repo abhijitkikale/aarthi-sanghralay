@@ -1,0 +1,36 @@
+id: mahalakshmi
+title: "आरती महालक्ष्मीची"
+roman_title: Aarti Mahalakshmichi
+aliases: [lakshmi aarti]
+deity: devi
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जयदेवी जयदेवी जय लक्ष्मीमाता ।
+      प्रसन्न होऊनिया वर देई आता ॥ धृ॥
+  - refrain: false
+    text: |
+      विष्णुप्रिये तुझी सर्वांतरी सत्ता ।
+      धन दौलत देई लक्ष्मीव्रत करिता ॥ १॥
+  - refrain: false
+    text: |
+      विश्वव्यापक जननी तुज ऐसी नाही ।
+      धावसी आम्हालागी पावसी लवलाही ॥ २॥
+  - refrain: false
+    text: |
+      त्रैलोक्य धारिणी तू भक्ता लाभे सुखशांती ।
+      सर्व सर्वही दुःख सर्व ती पळती ॥ ३॥
+  - refrain: false
+    text: |
+      वैभव ऐश्वर्याचे तसेच द्रव्याचे ।
+      देसि दान वरदे सदैव सौख्याचे ॥ ४॥
+  - refrain: false
+    text: |
+      यास्तव अगस्ती बन्धु आरती ओवाळी ।
+      प्रेमे भक्तासवे लोटांगण घाली ॥ ५॥

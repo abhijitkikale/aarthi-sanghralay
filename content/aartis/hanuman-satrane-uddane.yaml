@@ -1,0 +1,28 @@
+id: hanuman-satrane-uddane
+title: "हनुमान् आरती"
+roman_title: Satrane Uddane
+aliases: [maruti aarti, satrane udane]
+deity: hanuman
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # publication accepted by the owner
+verified: true             # compared with the source file by Claude at the owner's request
+verses:
+  - refrain: false
+    text: |
+      सत्राणे उड्डाणे हुंकार वदनी
+      करि डळमळ भूमंडळ सिंधू जळ गगनी ।
+      कडाडिले ब्रह्मांड धाके त्रिभुवनी
+      सुरवर चर निशाचर त्या झाल्या पळनी ॥ १॥
+  - refrain: true
+    text: |
+      जय देव जय देव जय श्री हनुमंता
+      तुमचेनी प्रसादे नाभे कृतांता जय देव जय देव (धृ)
+  - refrain: false
+    text: |
+      दुमदुमली पाताळे उठिला प्रतिशब्द
+      थरथरला धरणीधर् मानीला खेद ।
+      कडाडिले पर्वत उड्डगण् उच्छेद
+      रामी रामदासा शक्तिचा शोध ॥ २॥ जय देव
