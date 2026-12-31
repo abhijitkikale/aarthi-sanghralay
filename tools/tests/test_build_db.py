@@ -1,9 +1,11 @@
+import hashlib
+import json
 import sqlite3
 
 import pytest
 
-from build_db import write_db
-from validate import load_content
+from build_db import build, main, write_db
+from validate import ContentError, load_content
 
 JOINED = "\u0935\u093e\u0930\u094d\u200d\u092f\u093e"
 
@@ -82,3 +84,62 @@ def test_search_roman_alias(make_db):
 def test_rebuilding_replaces_the_database(make_db):
     make_db().close()
     assert make_db().execute("SELECT count(*) FROM aarti").fetchone() == (2,)
+
+
+def verify(root, name):
+    edit(root, name, "verified: false", "verified: true")
+
+
+def test_manifest_hash_matches_file(sample_root):
+    out = build(sample_root, version=2)
+    manifest = json.loads((sample_root / "dist" / "manifest.json").read_text(encoding="utf-8"))
+    assert out == sample_root / "dist" / "content-2.db"
+    assert manifest == {
+        "version": 2, "min_app_version": "1.0.0", "file": "content-2.db",
+        "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+
+
+def test_database_copied_to_app_assets(sample_root):
+    out = build(sample_root)
+    copy = sample_root / "app" / "assets" / "db" / "content.db"
+    assert copy.read_bytes() == out.read_bytes()
+
+
+def test_release_excludes_unverified_aarti(sample_root, make_db):
+    verify(sample_root, "sample-marathi.yaml")
+    db = make_db(release=True)
+    assert db.execute("SELECT id FROM aarti").fetchall() == [("sample-marathi",)]
+    assert search(db, "namunaa") == ["sample-marathi"]
+    assert search(db, "karpur") == []
+
+
+def test_release_with_nothing_verified_fails(sample_root):
+    with pytest.raises(ContentError) as caught:
+        build(sample_root, release=True)
+    assert "nothing verified" in caught.value.errors[0]
+    assert not (sample_root / "dist" / "manifest.json").exists()
+
+
+def test_failed_build_keeps_previous_outputs(sample_root):
+    build(sample_root)
+    outputs = [sample_root / "dist" / "content-1.db", sample_root / "dist" / "manifest.json"]
+    before = [p.read_bytes() for p in outputs]
+    edit(sample_root, "sample-marathi.yaml", "deity: ganesha", "deity: nobody")
+    with pytest.raises(ContentError):
+        build(sample_root)
+    assert [p.read_bytes() for p in outputs] == before
+    assert sorted(p.name for p in (sample_root / "dist").iterdir()) == ["content-1.db", "manifest.json"]
+
+
+def test_empty_content_fails(tmp_path):
+    (tmp_path / "content" / "aartis").mkdir(parents=True)
+    (tmp_path / "content" / "deities.yaml").write_text("[]\n", encoding="utf-8")
+    with pytest.raises(ContentError):
+        build(tmp_path)
+
+
+def test_command_line_reports_errors(sample_root, capsys):
+    assert main(["--root", str(sample_root)]) == 0
+    edit(sample_root, "sample-marathi.yaml", "deity: ganesha", "deity: nobody")
+    assert main(["--root", str(sample_root)]) == 1
+    assert "sample-marathi.yaml" in capsys.readouterr().err
