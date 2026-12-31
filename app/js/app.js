@@ -32,22 +32,31 @@ async function keepAwake(wanted) {
       lock = undefined;
     } else if (document.visibilityState === "visible" && (!lock || lock.released)) {
       lock = await navigator.wakeLock?.request("screen");
+      // the phone can take the lock back, for example to save power
+      lock?.addEventListener("release", () => warn(main.dataset.view === "reader"));
       // the reader may have been closed while the phone was answering
       if (main.dataset.view !== "reader") await keepAwake(false);
     }
   } catch {
     lock = undefined;
   }
+  warn(wanted && document.visibilityState === "visible" && (!lock || lock.released));
+}
+
+// Says so on the page when the screen cannot be kept on.
+function warn(show) {
+  const note = main.querySelector(".maydim");
+  if (note) note.hidden = !show;
 }
 
 function show(moveFocus) {
   const to = route(location.hash, content);
   if (to.view === "list") lastList = location.hash;
   const views = {
-    home: () => homeView(),
+    home: () => homeView(content),
     list: () => listView(content, to.deity),
     deities: () => deitiesView(content),
-    reader: () => readerView(to.aarti, lastList, changeSize),
+    reader: () => readerView(content, to.aarti, lastList, changeSize),
   };
   main.replaceChildren(...views[to.view]());
   main.dataset.view = to.view;
@@ -95,7 +104,10 @@ async function start() {
   }
   show(false);
   window.addEventListener("hashchange", () => show(true));
-  document.addEventListener("visibilitychange", () => keepAwake(main.dataset.view === "reader"));
+  // ask again when the app comes back, and on a touch if the phone let the lock go
+  for (const event of ["visibilitychange", "pointerup"]) {
+    document.addEventListener(event, () => keepAwake(main.dataset.view === "reader"));
+  }
 }
 
 start();

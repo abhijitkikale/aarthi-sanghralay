@@ -20,6 +20,26 @@ export function textOf(aarti) {
   return (aarti.language === "sa" && aarti.texts.Deva) || Object.values(aarti.texts)[0];
 }
 
+// An aarti is known by its first line, so that is its name on screen.
+export function headline(aarti) {
+  // a line that starts with ॥ is a label such as "॥ दोहा ॥", not a first line
+  const line = textOf(aarti).verses[0].text.split("\n").find((l) => !l.trim().startsWith("॥")) ?? textOf(aarti).title;
+  return line.replace(/\s*॥\s*धृ.*$/u, "").replace(/[\s।॥.…|]*([०-९\d]+[\s।॥.…|]*)?$/u, "");
+}
+
+const plain = (s) => s.normalize("NFC").replace(/[\u200c\u200d]/g, "").toLowerCase();
+
+// Every word typed must appear in the first line, a title, the Roman name, an alias or the deity.
+export function search(content, query) {
+  const words = plain(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const deity = new Map(content.deities.map((d) => [d.id, d.name]));
+  return listFor(content, null).filter((a) => {
+    const all = plain([headline(a), textOf(a).title, a.roman_title, ...(a.aliases ?? []), deity.get(a.deity)].join(" "));
+    return words.every((w) => all.includes(w));
+  });
+}
+
 export function deitiesWithAartis(content) {
   return content.deities
     .map((d) => ({ ...d, count: content.aartis.filter((a) => a.deity === d.id).length }))

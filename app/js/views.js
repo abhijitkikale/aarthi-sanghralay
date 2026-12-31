@@ -1,5 +1,5 @@
 // Builds each screen. Text only ever goes in through textContent.
-import { textOf, deitiesWithAartis, listFor, art } from "./content.js";
+import { textOf, deitiesWithAartis, listFor, art, headline, search } from "./content.js";
 import { S } from "./strings.js";
 
 function el(tag, attrs = {}, ...children) {
@@ -51,35 +51,54 @@ function tile(name, label, href) {
   return el("a", { class: "tile", href }, icon(name), el("span", {}, label));
 }
 
-export function homeView() {
-  return [
+const nameOf = (content, id) => content.deities.find((d) => d.id === id)?.name;
+
+function aartiRow(content, a) {
+  const name = headline(a);
+  return row(`#/aarti/${a.id}`, picture(a.deity) ?? "ॐ",
+    name, `${nameOf(content, a.deity)} · ${S.languages[a.language] ?? a.language}`, a.language);
+}
+
+// The search box, and the screen it replaces while something is typed.
+function searchable(content, ...screen) {
+  const input = el("input", { type: "search", class: "search", placeholder: S.search, "aria-label": S.search,
+    autocomplete: "off", autocapitalize: "none", spellcheck: "false", enterkeyhint: "search" });
+  const found = el("div", { "aria-live": "polite" });
+  const rest = el("div", { class: "rest" }, ...screen);
+  input.addEventListener("input", () => {
+    const typed = input.value.trim() !== "";
+    const hits = search(content, input.value);
+    rest.hidden = typed;
+    found.replaceChildren(...(!typed ? []
+      : hits.length ? [el("ul", { class: "rows" }, ...hits.map((a) => aartiRow(content, a)))]
+      : [el("p", { class: "note" }, S.nothing)]));
+  });
+  return [input, found, rest];
+}
+
+export function homeView(content) {
+  return searchable(content,
     el("div", { class: "hero" },
       el("p", { class: "om", lang: "sa", "aria-hidden": "true" }, "ॐ"),
       el("h1", { tabindex: "-1" }, "Aarthi", el("br"), "Sanghralay"),
       el("div", { class: "divider", "aria-hidden": "true" }, icon("lotus")),
-      el("img", { src: "img/hero.jpg", alt: "", width: "488", height: "254" })),
+      el("img", { src: "img/hero.jpg", alt: "", width: "454", height: "254" })),
     el("nav", { class: "tiles", "aria-label": S.app },
       tile("play", S.listen), tile("book", S.aartis, "#/list"), tile("note", S.music),
-      tile("temple", S.deities, "#/deities"), tile("star", S.favourites), tile("gear", S.settings)),
-  ];
+      tile("temple", S.deities, "#/deities"), tile("star", S.favourites), tile("gear", S.settings)));
 }
 
 export function listView(content, deity) {
   const chip = (href, label, current) =>
     el("a", { class: "chip", href, ...(current && { "aria-current": "true" }) }, label);
-  const names = new Map(content.deities.map((d) => [d.id, d.name]));
-  const rows = listFor(content, deity).map((a) => {
-    const title = textOf(a).title;
-    return row(`#/aarti/${a.id}`, picture(a.deity) ?? title.replace(/^(श्री|आरती)\s*/, "").match(/\p{L}/u)?.[0] ?? "ॐ",
-      title, `${names.get(a.deity)} · ${S.languages[a.language] ?? a.language}`, a.language);
-  });
+  const rows = listFor(content, deity).map((a) => aartiRow(content, a));
   return [
     header("#/"),
-    el("h1", { class: "sr", tabindex: "-1" }, names.get(deity) ?? S.aartis),
-    el("nav", { class: "chips", "aria-label": S.deities },
+    el("h1", { class: "sr", tabindex: "-1" }, nameOf(content, deity) ?? S.aartis),
+    ...searchable(content, el("nav", { class: "chips", "aria-label": S.deities },
       chip("#/list", S.all, !deity),
       ...deitiesWithAartis(content).map((d) => chip(`#/list/${d.id}`, d.name, d.id === deity))),
-    rows.length ? el("ul", { class: "rows" }, ...rows) : el("p", { class: "note" }, S.empty),
+    rows.length ? el("ul", { class: "rows" }, ...rows) : el("p", { class: "note" }, S.empty)),
   ];
 }
 
@@ -93,7 +112,7 @@ export function deitiesView(content) {
   ];
 }
 
-export function readerView(aarti, back, changeSize) {
+export function readerView(content, aarti, back, changeSize) {
   const text = textOf(aarti);
   const button = (label, shown, direction) => {
     const node = el("button", { type: "button", class: "iconbtn", "aria-label": label }, shown);
@@ -101,10 +120,13 @@ export function readerView(aarti, back, changeSize) {
     return node;
   };
   return [
-    header(back, button(S.smaller, "A−", -1), button(S.larger, "A+", 1)),
+    header(back),
     banner(aarti.deity),
     el("article", { class: "sheet", lang: aarti.language },
-      el("h1", { tabindex: "-1" }, text.title),
+      el("div", { class: "sizes" }, button(S.smaller, "A−", -1), button(S.larger, "A+", 1)),
+      el("h1", { tabindex: "-1" }, headline(aarti)),
+      el("p", { class: "deity", lang: "en" }, nameOf(content, aarti.deity)),
+      el("p", { class: "maydim", lang: "en", hidden: "" }, S.mayDim),
       ...text.verses.map((v) => el("p", { class: v.refrain ? "verse refrain" : "verse" }, v.text))),
   ];
 }

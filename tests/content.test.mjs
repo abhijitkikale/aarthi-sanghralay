@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { route, textOf, deitiesWithAartis, listFor, art, ART } from "../app/js/content.js";
+import { route, textOf, deitiesWithAartis, listFor, art, ART, headline, search } from "../app/js/content.js";
 
 const marathi = { id: "m", deity: "shiva", language: "mr", texts: { Deva: { title: "म" } } };
 const sanskrit = { id: "s", deity: "devi", language: "sa", texts: { Gujr: { title: "g" }, Deva: { title: "d" } } };
@@ -43,4 +43,28 @@ test("every deity picture the app names is there; others have none", () => {
   for (const id of ART) assert.ok(existsSync(new URL(`../app/img/deity/${id}.jpg`, import.meta.url)), id);
   assert.equal(art("shiva"), "img/deity/shiva.jpg");
   assert.equal(art("nobody"), null);
+});
+
+const sample = (first, extra = {}) => ({
+  id: "x", deity: "shiva", language: "mr", roman_title: "Lavthavti Vikrala", aliases: ["shankar aarti"],
+  texts: { Deva: { title: "श्री शंकर आरती", verses: [{ text: first + "\nदुसरी ओळ ॥" }] } }, ...extra,
+});
+const world = { deities: [{ id: "shiva", name: "Shiva" }], aartis: [sample("लवथवती विक्राळा ब्रह्मांडी माळा ।")] };
+
+test("an aarti is named by its first line, without the closing marks", () => {
+  assert.equal(headline(world.aartis[0]), "लवथवती विक्राळा ब्रह्मांडी माळा");
+  assert.equal(headline(sample("पाहे... ॥ १ ॥")), "पाहे");
+});
+
+test("search finds native text, Roman title, alias and deity", () => {
+  for (const q of ["लवथवती", "विक्राळा", "lavthavti", "LAVTHAVTI vik", "shankar", "शंकर", "shiva", "लव‍थवती"]) {
+    assert.equal(search(world, q).length, 1, q);
+  }
+  assert.equal(search(world, "ganesha").length, 0);
+  assert.equal(search(world, "   ").length, 0);
+});
+
+test("a label line or refrain mark is not part of the name", () => {
+  assert.equal(headline(sample("॥ दोहा ॥\nश्रीगुरु चरन")), "श्रीगुरु चरन");
+  assert.equal(headline(sample("आरती भुवनसुंदराची ॥ धृ ॥")), "आरती भुवनसुंदराची");
 });

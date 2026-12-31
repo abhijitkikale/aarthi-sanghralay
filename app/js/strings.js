@@ -14,6 +14,9 @@ export const S = {
   larger: "Larger text",
   count: (n) => (n === 1 ? "1 aarti" : `${n} aartis`),
   empty: "No aartis yet.",
+  search: "Search aartis",
+  nothing: "No aarti found.",
+  mayDim: "Your phone may still switch the screen off. Check that power saving is off.",
   failed: "The aartis could not be loaded. Connect to the internet and open the app again.",
   languages: { mr: "Marathi", hi: "Hindi", sa: "Sanskrit", gu: "Gujarati", bn: "Bengali", pa: "Punjabi", or: "Odia", ta: "Tamil", te: "Telugu", kn: "Kannada", ml: "Malayalam" },
 };

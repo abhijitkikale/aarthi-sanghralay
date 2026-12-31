@@ -31,9 +31,10 @@ a { color: inherit; text-decoration: none; }
 a, button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 ul { list-style: none; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-h1:focus:not(:focus-visible) { outline: none; }
+h1:focus { outline: none; } /* focus is moved there for screen readers only */
 
 main {
+  display: flow-root;
   max-width: 34rem;
   margin: 0 auto;
   padding: env(safe-area-inset-top) max(1rem, env(safe-area-inset-right)) calc(var(--tabs) + env(safe-area-inset-bottom) + 1rem) max(1rem, env(safe-area-inset-left));
@@ -51,7 +52,7 @@ main {
 .divider .ic { width: 2.25rem; height: 2.25rem; }
 
 /* home */
-.hero { text-align: center; padding-top: 1rem; }
+.hero { text-align: center; }
 .om { font-family: var(--serif); font-size: 3.5rem; line-height: 1.2; color: var(--gold); text-shadow: 0 0 1.5rem rgba(255, 170, 40, .9); }
 .hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: min(clamp(2.25rem, 11vw, 3.25rem), 14vw); line-height: 1.05; color: var(--gold); text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
 .hero .divider { max-width: 16rem; margin: .5rem auto 0; }
@@ -62,6 +63,23 @@ main {
 .tile small { font-size: min(.6875rem, 3.5vw); color: var(--muted); }
 .tile.off { border-color: var(--line); }
 .tile.off .ic { opacity: .5; }
+
+/* search */
+.search { display: block; width: 100%; min-height: 2.75rem; margin: .75rem 0 .5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: 1rem system-ui, sans-serif; }
+.search::placeholder { color: var(--muted); }
+.top + h1 + .search { margin-top: .25rem; }
+
+/* the whole home screen fits without scrolling; the picture gives up height first */
+main[data-view="home"] .rest:not([hidden]) { display: flex; flex-direction: column; }
+main[data-view="home"] .om { font-size: min(3rem, 7svh); }
+main[data-view="home"] .hero h1 { font-size: min(clamp(2rem, 10vw, 3rem), 6.5svh); }
+main[data-view="home"] .hero img { height: min(calc((100vw + 0px) * .56), 24svh); object-fit: cover; object-position: 50% 45%; }
+main[data-view="home"] .tile { min-height: min(5.75rem, 12svh); }
+main[data-view="home"] { padding-bottom: calc(var(--tabs) + env(safe-area-inset-bottom) + .25rem); }
+@media (max-height: 700px) {
+  main[data-view="home"] .om, main[data-view="home"] .hero .divider { display: none; }
+  main[data-view="home"] .tile .ic { width: 28px; height: 28px; }
+}
 
 /* header */
 .top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: .5rem; min-height: 3.5rem; margin: 0 -1rem; padding: 0 .5rem; background: var(--bg-lift); }
@@ -85,9 +103,16 @@ main {
 
 /* reader */
 .banner { height: 128px; margin: .25rem 0 .875rem; border: 1px solid #3457a8; border-radius: var(--radius); background: linear-gradient(rgba(20, 60, 160, .55), rgba(6, 21, 58, .55)), url("../img/hero.jpg") right 35% / cover; }
-img.banner.art { display: block; width: 100%; height: auto; aspect-ratio: 1; max-height: 45svh; object-fit: cover; object-position: 50% 22%; }
-.sheet { padding: 20px 12px 32px; border-radius: var(--radius); background: var(--sheet); color: var(--ink); text-align: center; font-family: var(--serif); font-size: var(--reader-size); line-height: 1.9; overflow-wrap: anywhere; }
-.sheet h1 { font-size: min(1.15em, 7.5vw); line-height: 1.6; margin-bottom: 1rem; }
+/* the deity's picture fades into the page instead of sitting in a frame */
+img.banner.art { display: block; width: calc(100% + 2rem); max-width: none; height: auto; aspect-ratio: 1; max-height: 48svh; margin: -.5rem -1rem 0; border: 0; border-radius: 0; background: none; object-fit: cover; object-position: 50% 22%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 76%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 76%, transparent); mask-composite: intersect; }
+.sheet { padding: 8px 12px 32px; border-radius: var(--radius); background: var(--sheet); color: var(--ink); text-align: center; font-family: var(--serif); font-size: var(--reader-size); line-height: 1.9; overflow-wrap: anywhere; }
+.sizes { display: flex; justify-content: flex-end; }
+.sizes .iconbtn { color: var(--ink); }
+.sheet h1 { font-size: min(1.15em, 7.5vw); line-height: 1.6; text-wrap: balance; }
+.deity { margin-bottom: 1rem; font: 600 .875rem system-ui, sans-serif; color: var(--refrain); }
+.maydim { margin-bottom: 1rem; font: .8125rem/1.4 system-ui, sans-serif; }
 .verse { white-space: pre-line; text-wrap: pretty; }
 .verse + .verse { margin-top: 1.25rem; }
 .refrain { color: var(--refrain); font-weight: 700; }
