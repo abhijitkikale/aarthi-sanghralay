@@ -1,7 +1,9 @@
 import { route, listFor } from "./content.js";
-import { readSize, writeSize, stepSize, readFavourites, writeFavourites } from "./prefs.js";
+import { readSize, writeSize, stepSize, readFavourites, writeFavourites, readSound, writeSound } from "./prefs.js";
 import { homeView, listView, deitiesView, readerView, favouritesView, sharedView, icon } from "./views.js";
 import { S } from "./strings.js";
+import { startNotices } from "./notices.js";
+import { playShankh, stopShankh } from "./shankh.js";
 
 const main = document.getElementById("view");
 const root = document.documentElement;
@@ -21,6 +23,17 @@ const fav = {
   save(list) {
     favourites = list;
     writeFavourites(storage, list);
+  },
+};
+
+let soundOn = readSound(storage);
+const sound = {
+  on: () => soundOn,
+  toggle() {
+    soundOn = !soundOn;
+    writeSound(storage, soundOn);
+    if (soundOn) playShankh();
+    else stopShankh();
   },
 };
 
@@ -78,7 +91,7 @@ function show(moveFocus) {
   const to = route(location.hash, content);
   if (to.view === "list" || to.view === "favourites") lastList = location.hash;
   const views = {
-    home: () => homeView(content, fav),
+    home: () => homeView(content, fav, sound),
     list: () => listView(content, to.deity, fav),
     favourites: () => favouritesView(content, fav, redraw),
     shared: () => sharedView(content, to.ids, to.unknown, fav),
@@ -146,7 +159,7 @@ function swipes() {
 }
 
 async function start() {
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  startNotices(document.getElementById("notices"), storage, () => main.dataset.view === "home");
   tabs();
   applySize();
   try {
@@ -160,7 +173,13 @@ async function start() {
     main.replaceChildren(note);
     return;
   }
+  // the entrance plays once, when the app is opened
+  root.classList.add("intro");
+  setTimeout(() => root.classList.remove("intro"), 2600);
   show(false);
+  if (soundOn) playShankh();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") stopShankh(); });
+  window.addEventListener("hashchange", () => root.classList.remove("intro"));
   window.addEventListener("hashchange", changed);
   swipes();
   // ask again when the app comes back, and on a touch if the phone let the lock go

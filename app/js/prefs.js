@@ -53,3 +53,20 @@ export function move(list, from, to) {
   next.splice(to, 0, ...next.splice(from, 1));
   return next;
 }
+
+// The opening shankh: on unless the user switched it off.
+export function readSound(storage) {
+  try {
+    return storage.getItem("aarti.sound") !== "off";
+  } catch {
+    return true;
+  }
+}
+
+export function writeSound(storage, on) {
+  try {
+    storage.setItem("aarti.sound", on ? "on" : "off");
+  } catch {
+    // not remembered
+  }
+}

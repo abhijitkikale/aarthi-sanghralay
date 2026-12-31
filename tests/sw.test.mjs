@@ -14,6 +14,7 @@ function worker({ caches: existing = [], fail = null, stale = null } = {}) {
   const stores = new Map(existing.map((name) => [name, new Map()]));
   const fetched = [];
   const handlers = {};
+  const skipped = [];
   class Request {
     constructor(url, init = {}) { this.url = new URL(url, SCOPE).href; this.cache = init.cache; this.method = "GET"; this.mode = init.mode ?? "cors"; }
   }
@@ -40,7 +41,7 @@ function worker({ caches: existing = [], fail = null, stale = null } = {}) {
     };
   };
   const caches = { open, keys: async () => [...stores.keys()], delete: async (n) => stores.delete(n) };
-  const self = { location: new URL("sw.js", SCOPE), clients: { claim: async () => {} }, addEventListener: (type, fn) => { handlers[type] = fn; } };
+  const self = { location: new URL("sw.js", SCOPE), clients: { claim: async () => {} }, skipWaiting: () => { skipped.push(true); }, addEventListener: (type, fn) => { handlers[type] = fn; } };
   new Function("self", "caches", "fetch", "Request", "URL", source)(self, caches, fetch, Request, URL);
   const fire = async (type, request) => {
     const waits = [];
@@ -50,7 +51,7 @@ function worker({ caches: existing = [], fail = null, stale = null } = {}) {
     await Promise.all(waits);
     return result;
   };
-  return { stores, fetched, fire, Request };
+  return { stores, fetched, fire, Request, handlers, skipped };
 }
 
 test("install saves every file, bypassing the browser's own cache", async () => {
@@ -103,4 +104,12 @@ test("other sites are not handled", async () => {
   const w = worker();
   assert.equal(await w.fire("fetch", new w.Request("https://elsewhere.test/x")), undefined);
   assert.deepEqual(w.fetched, []);
+});
+
+test("a waiting version takes over only when the page asks", () => {
+  const w = worker();
+  w.handlers.message({ data: "something else" });
+  assert.equal(w.skipped.length, 0);
+  w.handlers.message({ data: "update" });
+  assert.equal(w.skipped.length, 1);
 });

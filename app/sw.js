@@ -51,3 +51,8 @@ self.addEventListener("fetch", (event) => {
     return response;
   })());
 });
+
+// "Update now" on the page lets the downloaded version take over at once.
+self.addEventListener("message", (event) => {
+  if (event.data === "update") self.skipWaiting();
+});

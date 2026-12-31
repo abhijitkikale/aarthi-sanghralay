@@ -179,12 +179,13 @@ The owner's layout: deep navy with gold, a lamp and temple picture on Home, and 
 - Card radius 14, chips pill-shaped, touch targets at least 44.
 - Reader text is centred, default size 21, range 17 to 31, line height 1.9.
 - Respect the system text size.
+- On opening, the home lamp's flames flicker, the buttons drop into place and a shankh sounds (switch beside the title, `aarti.sound`). The app offers to add itself to the home screen, as the gym app does.
 - Features not built yet show as "Soon" and cannot be tapped.
 
 ## 11. Updates
 
 - The service worker saves every file of one version together, and serves from that copy.
-- A new version downloads in the background and shows on the next open.
+- A new version downloads in the background. The app then offers **Update now** or **Later**, as the gym app does.
 - If any file fails to download, the current version stays.
 - If the saved copy has been cleared, the app fetches it again when online.
 

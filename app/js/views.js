@@ -92,13 +92,36 @@ function searchable(content, fav, ...screen) {
   return [input, found, rest];
 }
 
-export function homeView(content, fav) {
+// The lamp: a picture with five flames drawn over its wicks.
+function lamp() {
+  const flame = () => el("span", { class: "flame" }, el("img", { src: "img/flame.svg", alt: "" }));
+  return el("div", { class: "lamp", "aria-hidden": "true" },
+    el("img", { src: "img/diya.jpg", alt: "", width: "1536", height: "1024" }),
+    flame(), flame(), flame(), flame(), flame());
+}
+
+function soundButton(sound) {
+  const node = el("button", { type: "button", class: "iconbtn sound" });
+  const paint = () => {
+    node.setAttribute("aria-label", sound.on() ? S.soundOn : S.soundOff);
+    node.replaceChildren(icon(sound.on() ? "sound" : "mute"));
+  };
+  node.addEventListener("click", () => {
+    sound.toggle();
+    paint();
+  });
+  paint();
+  return node;
+}
+
+export function homeView(content, fav, sound) {
   return searchable(content, fav,
     el("div", { class: "hero" },
+      soundButton(sound),
       el("p", { class: "om", lang: "sa", "aria-hidden": "true" }, "ॐ"),
       el("h1", { tabindex: "-1" }, "Aarthi", el("br"), "Sanghralay"),
       el("div", { class: "divider", "aria-hidden": "true" }, icon("lotus")),
-      el("img", { src: "img/hero.jpg", alt: "", width: "454", height: "254" })),
+      lamp()),
     el("nav", { class: "tiles", "aria-label": S.app },
       tile("play", S.listen), tile("book", S.aartis, "#/list"), tile("calendar", S.calendar),
       tile("temple", S.deities, "#/deities"), tile("star", S.favourites, "#/favourites"), tile("gear", S.settings)));
