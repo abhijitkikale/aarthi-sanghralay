@@ -158,25 +158,28 @@ Tamil needs special care, because its basic script lacks several Sanskrit sounds
 2. **Home:** search box, deity and festival filters, aarti list. Each row shows title, deity and language.
 3. **Reader:** title, verses, refrain highlighted, A− and A+ buttons, favourite, auto-scroll. Keep the screen awake while reading.
 4. **Favourites**
-5. **Settings:** preferred language, text size, theme, content version, sources and licences.
+5. **Settings:** preferred language, text size, content version, sources and licences.
 
 Search matches native script, Roman title and aliases, so `sukhkarta` finds सुखकर्ता. It normalises the query to NFC and ignores zero-width joiners.
 
 ## 10. Look and feel
 
-| Token | Light theme |
-|---|---|
-| Background | `#FBF7F2` |
-| Card | `#FFFFFF` |
-| Text | `#2A1A12` |
-| Muted text | `#6B5448` |
-| Accent (buttons, refrain) | `#9A3412` |
-| Card border | `#EADCCD` |
+The owner's layout: deep navy with gold, a lamp and temple picture on Home, and aarti text on a cream card. There is one theme.
 
-- Card radius 14, buttons pill-shaped, touch targets at least 44.
+| Token | Value |
+|---|---|
+| Background | `#06153A` to `#0B2466` |
+| Card | `#122E6E` |
+| Gold (icons, lines, current item) | `#F6C453` |
+| Text | `#F6F1E4` |
+| Muted text | `#B8C4E4` |
+| Reading card | `#F5EAD3`, text `#2A1A12` |
+| Refrain | `#9A3412` |
+
+- Card radius 14, chips pill-shaped, touch targets at least 44.
 - Reader text is centred, default size 21, range 17 to 31, line height 1.9.
-- A dark theme with the same contrast care. It follows the phone unless the user chooses.
 - Respect the system text size.
+- Features not built yet show as "Soon" and cannot be tapped.
 
 ## 11. Updates
 
@@ -189,7 +192,7 @@ Search matches native script, Roman title and aliases, so `sukhkarta` finds स�
 
 - Python: validation rules, transliteration snapshots, the built `content.json`.
 - JavaScript: script selection (Sanskrit follows preference, others do not), search for words with vowel signs, stored settings, service worker install and clean-up.
-- In a browser: the reader in every bundled script, both themes, 320 px width, large text.
+- In a browser: the reader in every bundled script, 320 px width, large text.
 - Manual: one real Android phone, offline, with large system text.
 
 ## 13. Milestones
@@ -215,6 +218,6 @@ Audio with line highlighting comes after version 1, and only with licensed recor
 
 ## 15. Open questions for the owner
 
-- App name, and the GitHub repository name?
+- The app is "Aarthi Sanghralay" (from the owner's layout). The GitHub repository name?
 - Which 20 to 30 aartis come first?
 - May the texts from the supplied Marathi PDF be published? It carries a copyright line from its publisher.
