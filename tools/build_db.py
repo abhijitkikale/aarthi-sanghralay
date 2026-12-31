@@ -120,6 +120,28 @@ def write_db(path: Path, deities, aartis, release: bool) -> None:
                 _insert_aarti(db, aarti, texts)
 
 
+def _replace_all(work, moves):
+    """Move every file into place, or leave all targets as they were."""
+    backups = []
+    for number, (_, target) in enumerate(moves):
+        backup = work / f"backup-{number}" if target.exists() else None
+        if backup:
+            shutil.copy2(target, backup)
+        backups.append(backup)
+    done = []
+    try:
+        for (source, target), backup in zip(moves, backups):
+            os.replace(source, target)
+            done.append((target, backup))
+    except OSError:
+        for target, backup in reversed(done):
+            if backup:
+                os.replace(backup, target)
+            else:
+                target.unlink()
+        raise
+
+
 def build(root: Path, version: int = 1, release: bool = False) -> Path:
     deities, aartis = load_content(root / "content")
     errors = validate(deities, aartis, release)
@@ -133,7 +155,7 @@ def build(root: Path, version: int = 1, release: bool = False) -> Path:
     dist.mkdir(parents=True, exist_ok=True)
     assets.mkdir(parents=True, exist_ok=True)
     out = dist / f"content-{version}.db"
-    # Everything is written beside its target first, so a failure changes nothing.
+    # Everything is written beside its target first; a failed swap is rolled back.
     with tempfile.TemporaryDirectory(dir=dist) as work:
         work = Path(work)
         write_db(work / out.name, deities, aartis, release)
@@ -145,9 +167,11 @@ def build(root: Path, version: int = 1, release: bool = False) -> Path:
         }
         (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         shutil.copyfile(work / out.name, work / "content.db")
-        os.replace(work / out.name, out)
-        os.replace(work / "manifest.json", dist / "manifest.json")
-        os.replace(work / "content.db", assets / "content.db")
+        _replace_all(work, [
+            (work / "content.db", assets / "content.db"),
+            (work / out.name, out),
+            (work / "manifest.json", dist / "manifest.json"),
+        ])
     return out
 
 
@@ -161,6 +185,9 @@ def main(argv=None) -> int:
         out = build(args.root, args.version, args.release)
     except ContentError as error:
         print("\n".join(error.errors), file=sys.stderr)
+        return 1
+    except OSError as error:
+        print(f"could not write the outputs, nothing was changed: {error}", file=sys.stderr)
         return 1
     print(f"built {out}")
     return 0

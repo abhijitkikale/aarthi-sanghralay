@@ -1,11 +1,14 @@
 """Load the YAML content and check it. See CLAUDE.md sections 6 and 8."""
 
+import re
 import string
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
+
+from transliterate import to_script
 
 SCRIPTS = ("Deva", "Gujr", "Beng", "Guru", "Orya", "Taml", "Telu", "Knda", "Mlym")
 LANGUAGE_SCRIPTS = {
@@ -26,7 +29,9 @@ _BLOCKS = {
 }
 # Danda, double danda and the zero-width joiners are shared by every script.
 _SHARED = set("\u0964\u0965\u200c\u200d" + string.digits + string.punctuation + string.whitespace)
-_EXTRA = {"Taml": set("\u00b2\u00b3\u2074\u02bc")}
+_EXTRA = {"Taml": set("\u00b2\u00b3\u2074\u02bc\ua789\u02ee")}
+# A colon typed for visarga, or a bar typed for a danda.
+_LOOKALIKE = re.compile(r"(?<=[\u0900-\u0d7f]):|\|")
 
 
 @dataclass
@@ -117,8 +122,20 @@ def _aarti(data, file):
     )
 
 
+class _StrictLoader(yaml.SafeLoader):
+    """safe_load keeps only the last of two equal keys, which loses verses."""
+
+    def construct_mapping(self, node, deep=False):
+        keys = [key.value for key, _ in node.value]
+        repeated = sorted({k for k in keys if keys.count(k) > 1})
+        if repeated:
+            line = node.start_mark.line + 1
+            raise yaml.YAMLError(f"repeated key '{repeated[0]}' in the block at line {line}")
+        return super().construct_mapping(node, deep)
+
+
 def _read_yaml(path):
-    return yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+    return yaml.load(path.read_text(encoding="utf-8-sig"), Loader=_StrictLoader)
 
 
 def load_content(content_dir: Path):
@@ -129,7 +146,12 @@ def load_content(content_dir: Path):
                 _typed(d, "id", str), nfc(_typed(d, "name", str)), _typed(d, "sort_order", int)))
     except (OSError, ValueError, TypeError, yaml.YAMLError) as error:
         errors.append(f"deities.yaml: {error}")
-    for path in sorted((content_dir / "aartis").glob("*.yaml")):
+    for path in sorted((content_dir / "aartis").glob("*")):
+        if path.name.startswith("."):
+            continue
+        if path.suffix != ".yaml" or not path.is_file():
+            errors.append(f"{path.name}: unexpected file, aarti files end in .yaml")
+            continue
         try:
             aartis.append(_aarti(_read_yaml(path), path.name))
         except (OSError, ValueError, TypeError, yaml.YAMLError) as error:
@@ -140,6 +162,12 @@ def load_content(content_dir: Path):
 
 
 def _check(aarti, deity_ids, release):
+    if aarti.file != f"{aarti.id}.yaml":
+        yield f"id '{aarti.id}' must match the file name"
+    if not aarti.title or not aarti.roman_title:
+        yield "empty title or roman_title"
+    if release and aarti.verified and aarti.source.startswith("[fill in"):
+        yield "source is still the template placeholder"
     if aarti.deity not in deity_ids:
         yield f"unknown deity '{aarti.deity}'"
     expected = LANGUAGE_SCRIPTS.get(aarti.language)
@@ -153,7 +181,8 @@ def _check(aarti, deity_ids, release):
         yield f"unknown licence value '{aarti.licence}'"
     elif release and aarti.licence == "unknown":
         yield "licence 'unknown' is not allowed in a release build"
-    if not aarti.verses or not all(v.text for v in aarti.verses):
+    override_verses = [v for o in aarti.overrides.values() for v in o.verses]
+    if not aarti.verses or not all(v.text for v in [*aarti.verses, *override_verses]):
         yield "empty verses"
     if aarti.overrides and aarti.language != "sa":
         yield "overrides are only for Sanskrit (language: sa)"
@@ -166,15 +195,37 @@ def _check(aarti, deity_ids, release):
         else:
             texts.setdefault(script, []).extend(v.text for v in override.verses)
     for script, parts in texts.items():
-        bad = bad_characters("".join(parts), script)
+        joined = "\n".join(parts)
+        if _LOOKALIKE.search(joined):
+            yield f"use visarga and danda characters, not ':' or '|' ({script} text)"
+        bad = bad_characters(joined, script)
         if bad:
-            codes = " ".join(f"U+{ord(ch):04X}" for ch in bad)
-            yield f"character not in {script} script: {codes}"
+            yield f"character not in {script} script: {_codes(bad)}"
+    if aarti.language != "sa" or bad_characters("".join(texts["Deva"]), "Deva"):
+        return
+    # Converted text is checked too. A full override replaces the converted verses.
+    for script in SCRIPTS[1:]:
+        override = aarti.overrides.get(script)
+        parts = [aarti.title]
+        if not (override and override.verses):
+            parts += [v.text for v in aarti.verses]
+        bad = bad_characters("\n".join(to_script(p, script) for p in parts), script)
+        if bad:
+            yield f"cannot convert to {script} script: {_codes(bad)}"
+
+
+def _codes(characters):
+    return " ".join(f"U+{ord(ch):04X}" for ch in characters)
 
 
 def validate(deities, aartis, release: bool):
     deity_ids = {d.id for d in deities}
     errors, seen = [], set()
+    for deity in deities:
+        if [d.id for d in deities].count(deity.id) > 1:
+            message = f"deities.yaml: duplicate id '{deity.id}'"
+            if message not in errors:
+                errors.append(message)
     for aarti in aartis:
         if aarti.id in seen:
             errors.append(f"{aarti.file}: duplicate id '{aarti.id}'")

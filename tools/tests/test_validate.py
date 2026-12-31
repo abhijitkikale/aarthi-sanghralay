@@ -26,7 +26,8 @@ def test_samples_are_valid(sample_root):
 
 def test_duplicate_id(sample_root):
     edit(sample_root, "sample-marathi.yaml", "id: sample-marathi", "id: karpur-gauram")
-    assert_one_error(errors_for(sample_root), "sample-marathi.yaml", "duplicate")
+    errors = errors_for(sample_root)
+    assert any("sample-marathi.yaml" in e and "duplicate" in e for e in errors), errors
 
 
 @pytest.mark.parametrize(

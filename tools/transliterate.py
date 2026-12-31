@@ -1,6 +1,7 @@
 """Convert Sanskrit text from Devanagari. Only for language 'sa' (CLAUDE.md section 2)."""
 
 import re
+import unicodedata
 
 from aksharamukha import transliterate
 
@@ -26,4 +27,5 @@ def to_script(text: str, script: str) -> str:
             return _FIXED[part, script]
         return transliterate.process("Devanagari", name, part) if part else ""
 
-    return "".join(convert(part) for part in _KEPT.split(text))
+    # NFC so converted text matches typed text in search.
+    return unicodedata.normalize("NFC", "".join(convert(part) for part in _KEPT.split(text)))
