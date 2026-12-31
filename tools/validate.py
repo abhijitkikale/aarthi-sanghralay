@@ -26,7 +26,7 @@ _BLOCKS = {
 }
 # Danda, double danda and the zero-width joiners are shared by every script.
 _SHARED = set("\u0964\u0965\u200c\u200d" + string.digits + string.punctuation + string.whitespace)
-_EXTRA = {"Taml": set("\u00b2\u00b3\u2074")}
+_EXTRA = {"Taml": set("\u00b2\u00b3\u2074\u02bc")}
 
 
 @dataclass

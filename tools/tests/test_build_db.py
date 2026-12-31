@@ -5,7 +5,7 @@ import sqlite3
 import pytest
 
 from build_db import build, main, write_db
-from validate import ContentError, load_content
+from validate import SCRIPTS, ContentError, load_content
 
 JOINED = "\u0935\u093e\u0930\u094d\u200d\u092f\u093e"
 
@@ -47,8 +47,8 @@ def test_marathi_has_one_text_row(make_db):
     assert scripts(make_db(), "sample-marathi") == ["Deva"]
 
 
-def test_sanskrit_has_devanagari_row_only(make_db):
-    assert scripts(make_db(), "karpur-gauram") == ["Deva"]
+def test_sanskrit_has_nine_text_rows(make_db):
+    assert sorted(scripts(make_db(), "karpur-gauram")) == sorted(SCRIPTS)
 
 
 def test_verses_and_festivals_are_stored(make_db):
@@ -143,3 +143,39 @@ def test_command_line_reports_errors(sample_root, capsys):
     edit(sample_root, "sample-marathi.yaml", "deity: ganesha", "deity: nobody")
     assert main(["--root", str(sample_root)]) == 1
     assert "sample-marathi.yaml" in capsys.readouterr().err
+
+
+def add_override(root, script, verified, verses="[]"):
+    path = root / "content" / "aartis" / "karpur-gauram.yaml"
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(f"\noverrides:\n  {script}:\n    verified: {verified}\n    verses: {verses}\n")
+
+
+def stored(db, script):
+    return db.execute(
+        "SELECT v.text, t.verified FROM verse v JOIN aarti_text t ON t.id = v.aarti_text_id "
+        "WHERE t.aarti_id = 'karpur-gauram' AND t.script = ? ORDER BY v.seq", (script,)).fetchall()
+
+
+def test_override_replaces_generated_text(sample_root, make_db):
+    add_override(sample_root, "Taml", "false", "[{refrain: false, text: சோதனை}]")
+    assert stored(make_db(), "Taml") == [("சோதனை", 0)]
+
+
+def test_empty_override_verifies_generated_text(sample_root, make_db):
+    add_override(sample_root, "Gujr", "true")
+    db = make_db()
+    assert [flag for _, flag in stored(db, "Gujr")] == [1, 1]
+    assert [flag for _, flag in stored(db, "Beng")] == [0, 0]
+
+
+def test_search_sanskrit_in_gujarati_script(make_db):
+    assert search(make_db(), "કરુણાવતારં") == ["karpur-gauram"]
+
+
+def test_release_omits_unverified_sanskrit_script(sample_root, make_db):
+    verify(sample_root, "karpur-gauram.yaml")
+    add_override(sample_root, "Gujr", "true")
+    db = make_db(release=True)
+    assert sorted(scripts(db, "karpur-gauram")) == ["Deva", "Gujr"]
+    assert search(db, "করুণাবতারং") == []

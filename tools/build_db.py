@@ -11,7 +11,8 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from validate import ContentError, load_content, validate
+from transliterate import to_script
+from validate import SCRIPTS, ContentError, Verse, load_content, validate
 
 MIN_APP_VERSION = "1.0.0"
 
@@ -68,7 +69,20 @@ def texts_for(aarti, release):
     """(script, title, verses, verified) for every script to be stored."""
     if release and not aarti.verified:
         return []
-    return [(aarti.script, aarti.title, aarti.verses, aarti.verified)]
+    texts = [(aarti.script, aarti.title, aarti.verses, aarti.verified)]
+    if aarti.language != "sa":
+        return texts
+    for script in SCRIPTS:
+        if script == aarti.script:
+            continue
+        override = aarti.overrides.get(script)
+        verified = bool(override and override.verified)
+        if release and not verified:
+            continue
+        verses = (override and override.verses) or [
+            Verse(to_script(v.text, script), v.refrain) for v in aarti.verses]
+        texts.append((script, to_script(aarti.title, script), verses, verified))
+    return texts
 
 
 def _insert_aarti(db, aarti, texts):
