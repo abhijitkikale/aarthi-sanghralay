@@ -76,6 +76,7 @@ main {
 .rows li + li { border-top: 1px solid rgba(184, 196, 228, .18); }
 .row { display: flex; align-items: center; gap: 12px; min-height: 4.75rem; padding: .625rem 0; }
 .badge { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 12px; background: var(--card); color: var(--gold); font: 700 24px var(--serif); }
+.badge img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: inherit; }
 .rowtext { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .rowtitle { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6; overflow-wrap: anywhere; }
 .rowsub { font-size: .8125rem; color: var(--muted); }
@@ -84,6 +85,7 @@ main {
 
 /* reader */
 .banner { height: 128px; margin: .25rem 0 .875rem; border: 1px solid #3457a8; border-radius: var(--radius); background: linear-gradient(rgba(20, 60, 160, .55), rgba(6, 21, 58, .55)), url("../img/hero.jpg") right 35% / cover; }
+img.banner.art { display: block; width: 100%; height: auto; aspect-ratio: 1; max-height: 45svh; object-fit: cover; object-position: 50% 22%; }
 .sheet { padding: 20px 12px 32px; border-radius: var(--radius); background: var(--sheet); color: var(--ink); text-align: center; font-family: var(--serif); font-size: var(--reader-size); line-height: 1.9; overflow-wrap: anywhere; }
 .sheet h1 { font-size: min(1.15em, 7.5vw); line-height: 1.6; margin-bottom: 1rem; }
 .verse { white-space: pre-line; text-wrap: pretty; }

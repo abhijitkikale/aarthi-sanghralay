@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { route, textOf, deitiesWithAartis, listFor } from "../app/js/content.js";
+import { existsSync } from "node:fs";
+import { route, textOf, deitiesWithAartis, listFor, art, ART } from "../app/js/content.js";
 
 const marathi = { id: "m", deity: "shiva", language: "mr", texts: { Deva: { title: "म" } } };
 const sanskrit = { id: "s", deity: "devi", language: "sa", texts: { Gujr: { title: "g" }, Deva: { title: "d" } } };
@@ -36,4 +37,10 @@ test("only deities with aartis are offered, in their order", () => {
 test("the list follows the deity order and can be filtered", () => {
   assert.deepEqual(listFor(content, null).map((a) => a.id), ["m", "s", "g"]);
   assert.deepEqual(listFor(content, "devi").map((a) => a.id), ["s", "g"]);
+});
+
+test("every deity picture the app names is there; others have none", () => {
+  for (const id of ART) assert.ok(existsSync(new URL(`../app/img/deity/${id}.jpg`, import.meta.url)), id);
+  assert.equal(art("shiva"), "img/deity/shiva.jpg");
+  assert.equal(art("nobody"), null);
 });

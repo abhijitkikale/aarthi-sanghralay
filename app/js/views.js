@@ -1,5 +1,5 @@
 // Builds each screen. Text only ever goes in through textContent.
-import { textOf, deitiesWithAartis, listFor } from "./content.js";
+import { textOf, deitiesWithAartis, listFor, art } from "./content.js";
 import { S } from "./strings.js";
 
 function el(tag, attrs = {}, ...children) {
@@ -30,8 +30,17 @@ function row(href, badge, title, sub, lang) {
     icon("chevron")));
 }
 
-function banner() {
-  return el("div", { class: "banner", "aria-hidden": "true" });
+// The deity's picture when there is one, otherwise the lamp and temple.
+function banner(deity) {
+  const src = art(deity);
+  return src
+    ? el("img", { class: "banner art", src, alt: "", width: "640", height: "640" })
+    : el("div", { class: "banner", "aria-hidden": "true" });
+}
+
+function picture(deity) {
+  const src = art(deity);
+  return src && el("img", { src, alt: "", width: "52", height: "52", loading: "lazy" });
 }
 
 function tile(name, label, href) {
@@ -61,7 +70,7 @@ export function listView(content, deity) {
   const names = new Map(content.deities.map((d) => [d.id, d.name]));
   const rows = listFor(content, deity).map((a) => {
     const title = textOf(a).title;
-    return row(`#/aarti/${a.id}`, title.replace(/^(श्री|आरती)\s*/, "").match(/\p{L}/u)?.[0] ?? "ॐ",
+    return row(`#/aarti/${a.id}`, picture(a.deity) ?? title.replace(/^(श्री|आरती)\s*/, "").match(/\p{L}/u)?.[0] ?? "ॐ",
       title, `${names.get(a.deity)} · ${S.languages[a.language] ?? a.language}`, a.language);
   });
   return [
@@ -80,7 +89,7 @@ export function deitiesView(content) {
     el("h1", { class: "sr", tabindex: "-1" }, S.deities),
     banner(),
     el("ul", { class: "rows" }, ...deitiesWithAartis(content).map((d) =>
-      row(`#/list/${d.id}`, icon("lotus"), d.name, S.count(d.count)))),
+      row(`#/list/${d.id}`, picture(d.id) ?? icon("lotus"), d.name, S.count(d.count)))),
   ];
 }
 
@@ -93,7 +102,7 @@ export function readerView(aarti, back, changeSize) {
   };
   return [
     header(back, button(S.smaller, "A−", -1), button(S.larger, "A+", 1)),
-    banner(),
+    banner(aarti.deity),
     el("article", { class: "sheet", lang: aarti.language },
       el("h1", { tabindex: "-1" }, text.title),
       ...text.verses.map((v) => el("p", { class: v.refrain ? "verse refrain" : "verse" }, v.text))),

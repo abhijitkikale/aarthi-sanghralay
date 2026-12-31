@@ -32,3 +32,7 @@ export function listFor(content, deity) {
     .filter((a) => !deity || a.deity === deity)
     .sort((a, b) => order.get(a.deity) - order.get(b.deity));
 }
+
+// Deities that have a picture in img/deity/.
+export const ART = ["ganesha", "shiva", "vitthala", "datta"];
+export const art = (id) => (ART.includes(id) ? `img/deity/${id}.jpg` : null);
