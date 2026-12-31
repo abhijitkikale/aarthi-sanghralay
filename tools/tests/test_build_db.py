@@ -1,11 +1,11 @@
-import hashlib
 import json
-import sqlite3
+import os
+import re
 
 import pytest
 
-from build_db import build, main, write_db
-from validate import SCRIPTS, ContentError, load_content
+from build_db import build, main
+from validate import SCRIPTS, ContentError
 
 JOINED = "\u0935\u093e\u0930\u094d\u200d\u092f\u093e"
 
@@ -17,118 +17,142 @@ def edit(root, name, old, new):
     path.write_text(text.replace(old, new), encoding="utf-8")
 
 
+def app_file(root, name, text):
+    path = root / "app" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def content(root):
+    return json.loads((root / "dist" / "content.json").read_text(encoding="utf-8"))
+
+
+def aartis(root):
+    return {a["id"]: a for a in content(root)["aartis"]}
+
+
 @pytest.fixture
-def make_db(sample_root):
-    opened = []
-
+def made(sample_root):
     def make(release=False):
-        path = sample_root / "content.db"
-        write_db(path, *load_content(sample_root / "content"), release=release)
-        opened.append(sqlite3.connect(path))
-        return opened[-1]
-
-    yield make
-    for connection in opened:
-        connection.close()
-
-
-def search(db, query):
-    rows = db.execute(
-        "SELECT aarti_id FROM aarti_search WHERE aarti_search MATCH ?", (f'"{query}"',))
-    return [r[0] for r in rows]
-
-
-def scripts(db, aarti_id):
-    rows = db.execute("SELECT script FROM aarti_text WHERE aarti_id = ?", (aarti_id,))
-    return [r[0] for r in rows]
-
-
-def test_marathi_has_one_text_row(make_db):
-    assert scripts(make_db(), "sample-marathi") == ["Deva"]
-
-
-def test_sanskrit_has_nine_text_rows(make_db):
-    assert sorted(scripts(make_db(), "karpur-gauram")) == sorted(SCRIPTS)
-
-
-def test_verses_and_festivals_are_stored(make_db):
-    db = make_db()
-    rows = db.execute(
-        "SELECT v.seq, v.text, v.is_refrain FROM verse v JOIN aarti_text t "
-        "ON t.id = v.aarti_text_id WHERE t.aarti_id = 'sample-marathi' ORDER BY v.seq").fetchall()
-    assert rows == [(1, "नमूना ओळ एक", 1), (2, "नमूना ओळ दोन", 0)]
-    assert db.execute("SELECT * FROM aarti_festival").fetchall() == [
-        ("sample-marathi", "sample-festival")]
-
-
-def test_search_word_with_vowel_signs(make_db):
-    assert search(make_db(), "नमूना") == ["sample-marathi"]
-
-
-def test_search_word_with_zero_width_joiner(sample_root, make_db):
-    edit(sample_root, "sample-marathi.yaml", "नमूना ओळ एक", JOINED)
-    db = make_db()
-    assert search(db, JOINED.replace("\u200d", "")) == ["sample-marathi"]
-
-
-def test_stored_text_keeps_joiners(sample_root, make_db):
-    edit(sample_root, "sample-marathi.yaml", "नमूना ओळ एक", JOINED)
-    texts = [r[0] for r in make_db().execute("SELECT text FROM verse")]
-    assert JOINED in texts
-
-
-def test_search_roman_alias(make_db):
-    assert search(make_db(), "namunaa") == ["sample-marathi"]
-
-
-def test_rebuilding_replaces_the_database(make_db):
-    make_db().close()
-    assert make_db().execute("SELECT count(*) FROM aarti").fetchone() == (2,)
+        build(sample_root, release=release)
+        return aartis(sample_root)
+    return make
 
 
 def verify(root, name):
     edit(root, name, "verified: false", "verified: true")
 
 
-def test_manifest_hash_matches_file(sample_root):
-    out = build(sample_root, version=2)
-    manifest = json.loads((sample_root / "dist" / "manifest.json").read_text(encoding="utf-8"))
-    assert out == sample_root / "dist" / "content-2.db"
-    assert manifest == {
-        "version": 2, "min_app_version": "1.0.0", "file": "content-2.db",
-        "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+def add_override(root, script, verified, verses="[]"):
+    path = root / "content" / "aartis" / "karpur-gauram.yaml"
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(f"\noverrides:\n  {script}:\n    verified: {verified}\n    verses: {verses}\n")
 
 
-def test_database_copied_to_app_assets(sample_root):
-    out = build(sample_root)
-    copy = sample_root / "app" / "assets" / "db" / "content.db"
-    assert copy.read_bytes() == out.read_bytes()
+def test_content_json_shape(sample_root, made):
+    marathi = made()["sample-marathi"]
+    assert set(marathi) == {"id", "title", "roman_title", "aliases", "deity",
+                            "language", "source", "festivals", "texts"}
+    assert list(marathi["texts"]) == ["Deva"]
+    assert marathi["texts"]["Deva"]["verses"] == [
+        {"text": "नमूना ओळ एक", "refrain": True}, {"text": "नमूना ओळ दोन", "refrain": False}]
+    assert marathi["texts"]["Deva"]["verified"] is False
+    assert marathi["festivals"] == ["sample-festival"]
+    orders = [d["sort_order"] for d in content(sample_root)["deities"]]
+    assert orders == sorted(orders)
+    assert re.fullmatch("[0-9a-f]{12}", content(sample_root)["version"])
 
 
-def test_release_excludes_unverified_aarti(sample_root, make_db):
+def test_sanskrit_has_nine_scripts(made):
+    assert sorted(made()["karpur-gauram"]["texts"]) == sorted(SCRIPTS)
+
+
+def test_stored_text_keeps_joiners(sample_root, made):
+    edit(sample_root, "sample-marathi.yaml", "नमूना ओळ एक", JOINED)
+    assert made()["sample-marathi"]["texts"]["Deva"]["verses"][0]["text"] == JOINED
+
+
+def test_release_leaves_out_unverified(sample_root, made):
     verify(sample_root, "sample-marathi.yaml")
-    db = make_db(release=True)
-    assert db.execute("SELECT id FROM aarti").fetchall() == [("sample-marathi",)]
-    assert search(db, "namunaa") == ["sample-marathi"]
-    assert search(db, "karpur") == []
+    assert list(made(release=True)) == ["sample-marathi"]
+
+
+def test_release_omits_unverified_sanskrit_script(sample_root, made):
+    verify(sample_root, "karpur-gauram.yaml")
+    add_override(sample_root, "Gujr", "true")
+    assert sorted(made(release=True)["karpur-gauram"]["texts"]) == ["Deva", "Gujr"]
+
+
+def test_override_replaces_generated_text(sample_root, made):
+    add_override(sample_root, "Taml", "false", "[{refrain: false, text: சோதனை}]")
+    assert made()["karpur-gauram"]["texts"]["Taml"]["verses"] == [{"text": "சோதனை", "refrain": False}]
 
 
 def test_release_with_nothing_verified_fails(sample_root):
     with pytest.raises(ContentError) as caught:
         build(sample_root, release=True)
     assert "nothing verified" in caught.value.errors[0]
-    assert not (sample_root / "dist" / "manifest.json").exists()
+    assert not (sample_root / "dist").exists()
 
 
-def test_failed_build_keeps_previous_outputs(sample_root):
+def test_app_files_are_copied_and_stale_ones_removed(sample_root):
+    app_file(sample_root, "js/app.js", "// one")
     build(sample_root)
-    outputs = [sample_root / "dist" / "content-1.db", sample_root / "dist" / "manifest.json"]
-    before = [p.read_bytes() for p in outputs]
+    assert (sample_root / "dist" / "js" / "app.js").read_text() == "// one"
+    (sample_root / "app" / "js" / "app.js").unlink()
+    build(sample_root)
+    assert not (sample_root / "dist" / "js" / "app.js").exists()
+
+
+def test_version_changes_when_a_verse_or_app_file_changes(sample_root):
+    app_file(sample_root, "index.html", "one")
+    seen = []
+    for change in (lambda: None, lambda: None,
+                   lambda: edit(sample_root, "sample-marathi.yaml", "नमूना ओळ एक", "नमूना ओळ तीन"),
+                   lambda: app_file(sample_root, "index.html", "two")):
+        change()
+        build(sample_root)
+        seen.append(content(sample_root)["version"])
+    assert seen[0] == seen[1]
+    assert len(set(seen)) == 3
+
+
+def test_sw_lists_every_built_file_with_relative_paths(sample_root):
+    app_file(sample_root, "index.html", "page")
+    app_file(sample_root, "fonts/a.ttf", "font")
+    app_file(sample_root, "sw.js", 'const VERSION = "__VERSION__";\nconst FILES = __FILES__;\n')
+    build(sample_root)
+    text = (sample_root / "dist" / "sw.js").read_text(encoding="utf-8")
+    assert content(sample_root)["version"] in text
+    files = json.loads(text.split("const FILES = ")[1].rstrip(";\n"))
+    assert sorted(files) == ["content.json", "fonts/a.ttf", "index.html"]
+
+
+def test_failed_build_keeps_previous_dist(sample_root):
+    build(sample_root)
+    before = (sample_root / "dist" / "content.json").read_bytes()
     edit(sample_root, "sample-marathi.yaml", "deity: ganesha", "deity: nobody")
     with pytest.raises(ContentError):
         build(sample_root)
-    assert [p.read_bytes() for p in outputs] == before
-    assert sorted(p.name for p in (sample_root / "dist").iterdir()) == ["content-1.db", "manifest.json"]
+    assert (sample_root / "dist" / "content.json").read_bytes() == before
+
+
+def test_locked_dist_changes_nothing(sample_root, monkeypatch, capsys):
+    build(sample_root)
+    before = (sample_root / "dist" / "content.json").read_bytes()
+    edit(sample_root, "sample-marathi.yaml", "नमूना ओळ एक", "नमूना ओळ तीन")
+    real = os.replace
+
+    def replace(source, target):
+        if os.path.basename(source) == "site":
+            raise PermissionError("locked")
+        real(source, target)
+
+    monkeypatch.setattr(os, "replace", replace)
+    assert main(["--root", str(sample_root)]) == 1
+    assert "locked" in capsys.readouterr().err
+    assert (sample_root / "dist" / "content.json").read_bytes() == before
+    assert [p.name for p in sample_root.iterdir() if p.name.startswith(".build")] == []
 
 
 def test_empty_content_fails(tmp_path):
@@ -143,39 +167,3 @@ def test_command_line_reports_errors(sample_root, capsys):
     edit(sample_root, "sample-marathi.yaml", "deity: ganesha", "deity: nobody")
     assert main(["--root", str(sample_root)]) == 1
     assert "sample-marathi.yaml" in capsys.readouterr().err
-
-
-def add_override(root, script, verified, verses="[]"):
-    path = root / "content" / "aartis" / "karpur-gauram.yaml"
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(f"\noverrides:\n  {script}:\n    verified: {verified}\n    verses: {verses}\n")
-
-
-def stored(db, script):
-    return db.execute(
-        "SELECT v.text, t.verified FROM verse v JOIN aarti_text t ON t.id = v.aarti_text_id "
-        "WHERE t.aarti_id = 'karpur-gauram' AND t.script = ? ORDER BY v.seq", (script,)).fetchall()
-
-
-def test_override_replaces_generated_text(sample_root, make_db):
-    add_override(sample_root, "Taml", "false", "[{refrain: false, text: சோதனை}]")
-    assert stored(make_db(), "Taml") == [("சோதனை", 0)]
-
-
-def test_empty_override_verifies_generated_text(sample_root, make_db):
-    add_override(sample_root, "Gujr", "true")
-    db = make_db()
-    assert [flag for _, flag in stored(db, "Gujr")] == [1, 1]
-    assert [flag for _, flag in stored(db, "Beng")] == [0, 0]
-
-
-def test_search_sanskrit_in_gujarati_script(make_db):
-    assert search(make_db(), "કરુણાવતારં") == ["karpur-gauram"]
-
-
-def test_release_omits_unverified_sanskrit_script(sample_root, make_db):
-    verify(sample_root, "karpur-gauram.yaml")
-    add_override(sample_root, "Gujr", "true")
-    db = make_db(release=True)
-    assert sorted(scripts(db, "karpur-gauram")) == ["Deva", "Gujr"]
-    assert search(db, "করুণাবতারং") == []

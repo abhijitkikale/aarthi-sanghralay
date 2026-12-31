@@ -1,4 +1,3 @@
-import os
 import shutil
 import unicodedata
 
@@ -101,25 +100,3 @@ def test_duplicate_deity_is_reported(sample_root):
 def test_id_must_match_file_name(sample_root):
     edit(sample_root, "id: sample-marathi", "id: Totally Different")
     assert_reported(problems(sample_root), MARATHI, "id")
-
-
-@pytest.mark.parametrize("locked", ["content.db", "manifest.json", "content-1.db"])
-def test_locked_output_changes_nothing(sample_root, monkeypatch, capsys, locked):
-    build(sample_root)
-    outputs = [sample_root / "dist" / "content-1.db", sample_root / "dist" / "manifest.json",
-               sample_root / "app" / "assets" / "db" / "content.db"]
-    before = [p.read_bytes() for p in outputs]
-    edit(sample_root, "नमूना ओळ एक", "नमूना ओळ तीन")
-    real = os.replace
-    failed = []
-
-    def replace(source, target):
-        if os.path.basename(target) == locked and not failed:
-            failed.append(target)
-            raise PermissionError(f"locked: {target}")
-        real(source, target)
-
-    monkeypatch.setattr(os, "replace", replace)
-    assert main(["--root", str(sample_root)]) == 1
-    assert locked in capsys.readouterr().err
-    assert [p.read_bytes() for p in outputs] == before

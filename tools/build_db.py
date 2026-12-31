@@ -1,68 +1,16 @@
-"""Build content.db from the YAML files. See CLAUDE.md sections 7 and 8."""
+"""Build the site into dist/: the app plus content.json. See CLAUDE.md sections 7 and 8."""
 
 import argparse
 import hashlib
 import json
 import os
 import shutil
-import sqlite3
 import sys
 import tempfile
-from contextlib import closing
 from pathlib import Path
 
 from transliterate import to_script
 from validate import SCRIPTS, ContentError, Verse, load_content, validate
-
-MIN_APP_VERSION = "1.0.0"
-
-SCHEMA = """
-CREATE TABLE deity (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  sort_order INTEGER NOT NULL
-);
-CREATE TABLE aarti (
-  id TEXT PRIMARY KEY,
-  deity_id TEXT NOT NULL REFERENCES deity(id),
-  title TEXT NOT NULL,
-  roman_title TEXT NOT NULL,
-  language TEXT NOT NULL,
-  source TEXT NOT NULL
-);
-CREATE TABLE aarti_text (
-  id INTEGER PRIMARY KEY,
-  aarti_id TEXT NOT NULL REFERENCES aarti(id),
-  script TEXT NOT NULL,
-  title TEXT NOT NULL,
-  verified INTEGER NOT NULL DEFAULT 0,
-  UNIQUE (aarti_id, script)
-);
-CREATE TABLE verse (
-  id INTEGER PRIMARY KEY,
-  aarti_text_id INTEGER NOT NULL REFERENCES aarti_text(id),
-  seq INTEGER NOT NULL,
-  text TEXT NOT NULL,
-  is_refrain INTEGER NOT NULL DEFAULT 0,
-  UNIQUE (aarti_text_id, seq)
-);
-CREATE TABLE festival (id TEXT PRIMARY KEY, name TEXT NOT NULL);
-CREATE TABLE aarti_festival (
-  aarti_id TEXT NOT NULL REFERENCES aarti(id),
-  festival_id TEXT NOT NULL REFERENCES festival(id),
-  PRIMARY KEY (aarti_id, festival_id)
-);
-CREATE VIRTUAL TABLE aarti_search USING fts5(
-  aarti_id UNINDEXED,
-  title, roman, body,
-  tokenize = "unicode61 remove_diacritics 0 categories 'L* N* M* Co'"
-);
-"""
-
-
-def searchable(text):
-    """Joiners would split a word in two in the index, so drop them there."""
-    return text.replace("\u200c", "").replace("\u200d", "")
 
 
 def texts_for(aarti, release):
@@ -85,64 +33,50 @@ def texts_for(aarti, release):
     return texts
 
 
-def _insert_aarti(db, aarti, texts):
-    db.execute(
-        "INSERT INTO aarti VALUES (?, ?, ?, ?, ?, ?)",
-        (aarti.id, aarti.deity, aarti.title, aarti.roman_title, aarti.language, aarti.source))
-    for script, title, verses, verified in texts:
-        text_id = db.execute(
-            "INSERT INTO aarti_text (aarti_id, script, title, verified) VALUES (?, ?, ?, ?)",
-            (aarti.id, script, title, int(verified))).lastrowid
-        db.executemany(
-            "INSERT INTO verse (aarti_text_id, seq, text, is_refrain) VALUES (?, ?, ?, ?)",
-            [(text_id, seq, v.text, int(v.refrain)) for seq, v in enumerate(verses, 1)])
-    for festival in dict.fromkeys(aarti.festivals):
-        db.execute("INSERT OR IGNORE INTO festival VALUES (?, ?)", (festival, festival))
-        db.execute("INSERT INTO aarti_festival VALUES (?, ?)", (aarti.id, festival))
-    db.execute(
-        "INSERT INTO aarti_search VALUES (?, ?, ?, ?)",
-        (aarti.id,
-         searchable("\n".join(title for _, title, _, _ in texts)),
-         "\n".join([aarti.roman_title, *aarti.aliases]),
-         searchable("\n".join(v.text for _, _, verses, _ in texts for v in verses))))
+def _aarti_entry(aarti, texts):
+    return {
+        "id": aarti.id, "title": aarti.title, "roman_title": aarti.roman_title,
+        "aliases": aarti.aliases, "deity": aarti.deity, "language": aarti.language,
+        "source": aarti.source, "festivals": aarti.festivals,
+        "texts": {
+            script: {"title": title, "verified": verified,
+                     "verses": [{"text": v.text, "refrain": v.refrain} for v in verses]}
+            for script, title, verses, verified in texts},
+    }
 
 
-def write_db(path: Path, deities, aartis, release: bool) -> None:
-    path.unlink(missing_ok=True)
-    with closing(sqlite3.connect(path)) as db, db:
-        db.executescript(SCHEMA)
-        db.executemany(
-            "INSERT INTO deity VALUES (?, ?, ?)",
-            [(d.id, d.name, d.sort_order) for d in deities])
-        for aarti in aartis:
-            texts = texts_for(aarti, release)
-            if texts:
-                _insert_aarti(db, aarti, texts)
+def _site_data(deities, aartis, release):
+    entries = [(a, texts_for(a, release)) for a in aartis]
+    return {
+        "deities": [{"id": d.id, "name": d.name, "sort_order": d.sort_order}
+                    for d in sorted(deities, key=lambda d: d.sort_order)],
+        "aartis": [_aarti_entry(a, texts) for a, texts in entries if texts],
+    }
 
 
-def _replace_all(work, moves):
-    """Move every file into place, or leave all targets as they were."""
-    backups = []
-    for number, (_, target) in enumerate(moves):
-        backup = work / f"backup-{number}" if target.exists() else None
-        if backup:
-            shutil.copy2(target, backup)
-        backups.append(backup)
-    done = []
-    try:
-        for (source, target), backup in zip(moves, backups):
-            os.replace(source, target)
-            done.append((target, backup))
-    except OSError:
-        for target, backup in reversed(done):
-            if backup:
-                os.replace(backup, target)
-            else:
-                target.unlink()
-        raise
+def _write_site(site, app, data):
+    """Fill the folder `site`, stamping one version taken from everything in it."""
+    if app.is_dir():
+        shutil.copytree(app, site, dirs_exist_ok=True)
+    site.mkdir(exist_ok=True)
+    names = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
+    digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode("utf-8"))
+    for name in names:
+        digest.update(name.encode("utf-8") + (site / name).read_bytes())
+    version = digest.hexdigest()[:12]
+    (site / "content.json").write_text(
+        json.dumps({"version": version, **data}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8", newline="\n")
+    worker = site / "sw.js"
+    if worker.is_file():
+        files = sorted({*names, "content.json"} - {"sw.js"})
+        worker.write_text(
+            worker.read_text(encoding="utf-8")
+            .replace("__VERSION__", version).replace("__FILES__", json.dumps(files)),
+            encoding="utf-8", newline="\n")
 
 
-def build(root: Path, version: int = 1, release: bool = False) -> Path:
+def build(root: Path, release: bool = False) -> Path:
     deities, aartis = load_content(root / "content")
     errors = validate(deities, aartis, release)
     if not errors and not any(texts_for(a, release) for a in aartis):
@@ -151,38 +85,28 @@ def build(root: Path, version: int = 1, release: bool = False) -> Path:
         raise ContentError(errors)
 
     dist = root / "dist"
-    assets = root / "app" / "assets" / "db"
-    dist.mkdir(parents=True, exist_ok=True)
-    assets.mkdir(parents=True, exist_ok=True)
-    out = dist / f"content-{version}.db"
-    # Everything is written beside its target first; a failed swap is rolled back.
-    with tempfile.TemporaryDirectory(dir=dist) as work:
-        work = Path(work)
-        write_db(work / out.name, deities, aartis, release)
-        manifest = {
-            "version": version,
-            "min_app_version": MIN_APP_VERSION,
-            "file": out.name,
-            "sha256": hashlib.sha256((work / out.name).read_bytes()).hexdigest(),
-        }
-        (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        shutil.copyfile(work / out.name, work / "content.db")
-        _replace_all(work, [
-            (work / "content.db", assets / "content.db"),
-            (work / out.name, out),
-            (work / "manifest.json", dist / "manifest.json"),
-        ])
-    return out
+    # Built beside dist/, then swapped in; a failed swap puts the old one back.
+    with tempfile.TemporaryDirectory(prefix=".build-", dir=root) as work:
+        site, old = Path(work) / "site", Path(work) / "old"
+        _write_site(site, root / "app", _site_data(deities, aartis, release))
+        if dist.exists():
+            os.replace(dist, old)
+        try:
+            os.replace(site, dist)
+        except OSError:
+            if old.exists():
+                os.replace(old, dist)
+            raise
+    return dist
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Build the aarti content database.")
+    parser = argparse.ArgumentParser(description="Build the aarti web app into dist/.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--version", type=int, default=1)
     parser.add_argument("--release", action="store_true")
     args = parser.parse_args(argv)
     try:
-        out = build(args.root, args.version, args.release)
+        out = build(args.root, args.release)
     except ContentError as error:
         print("\n".join(error.errors), file=sys.stderr)
         return 1
