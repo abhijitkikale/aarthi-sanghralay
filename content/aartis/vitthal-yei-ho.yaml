@@ -1,0 +1,28 @@
+id: vitthal-yei-ho
+title: "विठठल आरती २"
+roman_title: Yei Ho Vitthale
+aliases: [yei o vitthale]
+deity: vitthala
+language: mr
+script: Deva
+festivals: []
+source: "Updated Marathi Arati Collection, maaratii.txt from sanskritdocuments.org (ITRANS converted to Devanagari)"
+licence: public-domain     # old composition; accepted by the owner
+verified: true             # proofread by the owner
+verses:
+  - refrain: true
+    text: |
+      येई हो विठ्ठले माझे माऊली ये ।
+      निढळावरी कर ठेवुनि वाट मी पाहे... ॥धृ ॥
+  - refrain: false
+    text: |
+      आलिया गेलिया हाती धाडी निरोप ।
+      पंढरपूरी आहे माझा मायबाप्... ॥ १ ॥
+  - refrain: false
+    text: |
+      पिवळा पीतांबर् कैसा गगनी झळकला ।
+      गरुडांवरि बैसोनि माझा कैवारी आला... ॥ २ ॥
+  - refrain: false
+    text: |
+      विठोबाचे राज्य आम्हां नित्य दिपवाळी ।
+      विष्णुदास नामा जीवेभावे ओंवाळी ... ॥ ३ ॥
