@@ -1,13 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const FILES = ["index.html", "content.json", "js/app.js"];
 const SCOPE = "https://example.test/aarti/";
+const body = (file) => `this version of ${file}`;
+const HASHES = Object.fromEntries(FILES.map((f) => [f, createHash("sha256").update(body(f)).digest("hex")]));
 
-function worker({ caches: existing = [], fail = null } = {}) {
+function worker({ caches: existing = [], fail = null, stale = null } = {}) {
   const source = readFileSync(new URL("../app/sw.js", import.meta.url), "utf-8")
-    .replace("__VERSION__", "v2").replace("__FILES__", JSON.stringify(FILES));
+    .replace("__VERSION__", "v2").replace("__FILES__", JSON.stringify(HASHES));
   const stores = new Map(existing.map((name) => [name, new Map()]));
   const fetched = [];
   const handlers = {};
@@ -17,7 +20,9 @@ function worker({ caches: existing = [], fail = null } = {}) {
   const fetch = async (request) => {
     fetched.push([request.url, request.cache]);
     if (request.url.endsWith(fail)) return { ok: false };
-    return { ok: true, clone() { return this; } };
+    const path = request.url.replace(SCOPE, "");
+    const data = new TextEncoder().encode(path === stale ? "an older copy" : body(path));
+    return { ok: true, clone() { return this; }, async arrayBuffer() { return data.buffer; } };
   };
   const open = async (name) => {
     if (!stores.has(name)) stores.set(name, new Map());
@@ -58,6 +63,18 @@ test("install saves every file, bypassing the browser's own cache", async () => 
 test("one failed file fails the whole install", async () => {
   const w = worker({ fail: "content.json" });
   await assert.rejects(w.fire("install"));
+  assert.equal(w.stores.get("aarti-v2").size, 0);
+});
+
+test("an old copy of one file fails the install, so versions never mix", async () => {
+  const w = worker({ stale: "content.json" });
+  await assert.rejects(w.fire("install"));
+  assert.equal(w.stores.get("aarti-v2").size, 0);
+});
+
+test("an old copy fetched later is shown but not saved", async () => {
+  const w = worker({ stale: "js/app.js" });
+  assert.ok(await w.fire("fetch", new w.Request("js/app.js")));
   assert.equal(w.stores.get("aarti-v2").size, 0);
 });
 

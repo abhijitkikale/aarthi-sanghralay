@@ -14,6 +14,7 @@ try {
 }
 let size = readSize(storage);
 let lock;
+let lastList = "#/list"; // where the reader's back arrow goes
 
 const applySize = () => root.style.setProperty("--reader-size", `${size / 16}rem`);
 
@@ -31,6 +32,8 @@ async function keepAwake(wanted) {
       lock = undefined;
     } else if (document.visibilityState === "visible" && (!lock || lock.released)) {
       lock = await navigator.wakeLock?.request("screen");
+      // the reader may have been closed while the phone was answering
+      if (main.dataset.view !== "reader") await keepAwake(false);
     }
   } catch {
     lock = undefined;
@@ -39,11 +42,12 @@ async function keepAwake(wanted) {
 
 function show(moveFocus) {
   const to = route(location.hash, content);
+  if (to.view === "list") lastList = location.hash;
   const views = {
     home: () => homeView(),
     list: () => listView(content, to.deity),
     deities: () => deitiesView(content),
-    reader: () => readerView(to.aarti, changeSize),
+    reader: () => readerView(to.aarti, lastList, changeSize),
   };
   main.replaceChildren(...views[to.view]());
   main.dataset.view = to.view;

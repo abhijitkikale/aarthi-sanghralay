@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import re
@@ -128,6 +129,16 @@ def test_sw_lists_every_built_file_with_relative_paths(sample_root):
     assert content(sample_root)["version"] in text
     files = json.loads(text.split("const FILES = ")[1].rstrip(";\n"))
     assert sorted(files) == ["content.json", "fonts/a.ttf", "index.html"]
+    for name, digest in files.items():
+        assert digest == hashlib.sha256((sample_root / "dist" / name).read_bytes()).hexdigest()
+
+
+def test_hidden_files_are_not_published(sample_root):
+    app_file(sample_root, "index.html", "page")
+    app_file(sample_root, ".DS_Store", "junk")
+    app_file(sample_root, "js/.cache/x.js", "junk")
+    build(sample_root)
+    assert sorted(p.name for p in (sample_root / "dist").rglob("*") if p.is_file()) == ["content.json", "index.html"]
 
 
 def test_failed_build_keeps_previous_dist(sample_root):

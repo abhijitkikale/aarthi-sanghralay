@@ -84,7 +84,7 @@ export function deitiesView(content) {
   ];
 }
 
-export function readerView(aarti, changeSize) {
+export function readerView(aarti, back, changeSize) {
   const text = textOf(aarti);
   const button = (label, shown, direction) => {
     const node = el("button", { type: "button", class: "iconbtn", "aria-label": label }, shown);
@@ -92,7 +92,7 @@ export function readerView(aarti, changeSize) {
     return node;
   };
   return [
-    header("#/list", button(S.smaller, "A−", -1), button(S.larger, "A+", 1)),
+    header(back, button(S.smaller, "A−", -1), button(S.larger, "A+", 1)),
     banner(),
     el("article", { class: "sheet", lang: aarti.language },
       el("h1", { tabindex: "-1" }, text.title),

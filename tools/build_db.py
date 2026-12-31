@@ -57,7 +57,7 @@ def _site_data(deities, aartis, release):
 def _write_site(site, app, data):
     """Fill the folder `site`, stamping one version taken from everything in it."""
     if app.is_dir():
-        shutil.copytree(app, site, dirs_exist_ok=True)
+        shutil.copytree(app, site, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
     site.mkdir(exist_ok=True)
     names = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
     digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode("utf-8"))
@@ -69,7 +69,9 @@ def _write_site(site, app, data):
         encoding="utf-8", newline="\n")
     worker = site / "sw.js"
     if worker.is_file():
-        files = sorted({*names, "content.json"} - {"sw.js"})
+        # the worker saves a file only if it matches, so two versions never mix
+        files = {name: hashlib.sha256((site / name).read_bytes()).hexdigest()
+                 for name in sorted({*names, "content.json"} - {"sw.js"})}
         worker.write_text(
             worker.read_text(encoding="utf-8")
             .replace("__VERSION__", version).replace("__FILES__", json.dumps(files)),
