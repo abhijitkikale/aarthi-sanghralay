@@ -79,6 +79,8 @@ def test_release_leaves_out_unverified(sample_root, made):
 
 def test_release_omits_unverified_sanskrit_script(sample_root, made):
     verify(sample_root, "karpur-gauram.yaml")
+    path = sample_root / "content" / "aartis" / "karpur-gauram.yaml"
+    path.write_text(re.sub("(?m)^source: .*$", "source: a checked book", path.read_text(encoding="utf-8")), encoding="utf-8")
     add_override(sample_root, "Gujr", "true")
     assert sorted(made(release=True)["karpur-gauram"]["texts"]) == ["Deva", "Gujr"]
 
