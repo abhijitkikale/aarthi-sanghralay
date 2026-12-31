@@ -121,7 +121,7 @@ export function homeView(content, fav, sound) {
       el("p", { class: "om", lang: "sa", "aria-hidden": "true" }, "ॐ"),
       el("h1", { tabindex: "-1" }, "Aarthi", el("br"), "Sanghralay"),
       el("div", { class: "divider", "aria-hidden": "true" }, icon("lotus")),
-      lamp()),
+      el("div", { class: "lampbox" }, lamp())),
     el("nav", { class: "tiles", "aria-label": S.app },
       tile("play", S.listen), tile("book", S.aartis, "#/list"), tile("calendar", S.calendar),
       tile("temple", S.deities, "#/deities"), tile("star", S.favourites, "#/favourites"), tile("gear", S.settings)));
