@@ -75,7 +75,7 @@ const many = {
 };
 
 test("a shared list keeps its order, drops unknown and repeated aartis", () => {
-  assert.deepEqual(route("#/shared/c,a,nope,a,%3Cimg%3E", many), { view: "shared", ids: ["c", "a"], unknown: 2 });
+  assert.deepEqual(route("#/shared/c,a,nope,a,%3Cimg%3E", many), { view: "shared", ids: ["c", "a"], unknown: 2, name: "" });
   assert.deepEqual(route("#/shared/", many), { view: "home" });
   assert.equal(route("#/favourites", many).view, "favourites");
 });

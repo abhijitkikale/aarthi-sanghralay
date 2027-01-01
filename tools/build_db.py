@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from transliterate import to_script
+from transliterate import to_latin, to_script
 from validate import SCRIPTS, ContentError, Verse, load_content, validate
 
 
@@ -38,6 +38,7 @@ def _aarti_entry(aarti, texts):
         "id": aarti.id, "title": aarti.title, "roman_title": aarti.roman_title,
         "aliases": aarti.aliases, "deity": aarti.deity, "language": aarti.language,
         "source": aarti.source, "festivals": aarti.festivals,
+        "latin": to_latin("\n".join([aarti.title, *(v.text for v in aarti.verses[:2])])) if aarti.script == "Deva" else "",
         "texts": {
             script: {"title": title, "verified": verified,
                      "verses": [{"text": v.text, "refrain": v.refrain} for v in verses]}
@@ -48,7 +49,7 @@ def _aarti_entry(aarti, texts):
 def _site_data(deities, aartis, release):
     entries = [(a, texts_for(a, release)) for a in aartis]
     return {
-        "deities": [{"id": d.id, "name": d.name, "sort_order": d.sort_order}
+        "deities": [{"id": d.id, "name": d.name, "sort_order": d.sort_order, **({"mr": d.mr} if d.mr else {})}
                     for d in sorted(deities, key=lambda d: d.sort_order)],
         "aartis": [_aarti_entry(a, texts) for a, texts in entries if texts],
     }

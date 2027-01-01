@@ -76,7 +76,8 @@ aarti sanghralay/
 - Ship the font files with the app. Do not load fonts from another site. Include their licence text.
 - Set `lang` on each aarti's text, so that Hindi and Marathi letter forms render correctly.
 - Suggest the phone's language on first launch. The user can change it in Settings.
-- The interface is in English in version 1. Keep all interface strings in one file, `app/js/strings.js`.
+- The interface is Marathi with English sub lines; a button on Home swaps which is the main one (`aarti.lang`). Keep all interface strings in one file, `app/js/strings.js`. Aarti text is never translated.
+- The logo `app/img/logo.webp` is the one picture with text in it, made at the owner's request.
 
 ## 6. Source content format
 
@@ -157,7 +158,7 @@ Tamil needs special care, because its basic script lacks several Sanskrit sounds
 1. **Onboarding:** choose preferred language. Explain that it changes Sanskrit texts only.
 2. **Home:** search box, deity and festival filters, aarti list. Each row shows title, deity and language.
 3. **Reader:** title, verses, refrain highlighted, A− and A+ buttons, favourite, auto-scroll. Keep the screen awake while reading.
-4. **Favourites:** the user's own ordered list (`aarti.favourites`), drag to reorder, shared as a link `#/shared/<ids>` that asks before adding. Swiping in the reader turns to the next or previous aarti of the list it was opened from. Calendar is shown as "Soon"; Music was dropped.
+4. **Favourites:** the user's own playlists (`aarti.playlists`; the old `aarti.favourites` is read once and left in place), drag to reorder, shared as a link `#/shared/<ids>/<name>` that asks before adding. Swiping in the reader turns to the next or previous aarti of the list it was opened from. Calendar is shown as "Soon"; Music was dropped.
 5. **Settings:** preferred language, text size, content version, sources and licences.
 
 Search matches native script, Roman title and aliases, so `sukhkarta` finds सुखकर्ता. It normalises the query to NFC and ignores zero-width joiners.

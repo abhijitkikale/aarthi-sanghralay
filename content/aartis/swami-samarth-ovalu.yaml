@@ -1,0 +1,24 @@
+id: swami-samarth-ovalu
+title: "श्री स्वामी समर्थांची आरती"
+roman_title: Aarti Ovalu Shri Sadguru Swami Samartha
+aliases: [swami samarth aarti]
+deity: swami-samarth
+language: mr
+script: Deva
+festivals: []
+source: "नित्यउपासना (सद्गुरू श्री स्वामी समर्थ सेवाभावी संस्था, डोंबिवली, द्वितीय आवृत्ती 2012), आरती विभाग; supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      आरती ओवाळू श्री सद्गुरू स्वामी समर्था ।
+      स्वरूप दिगंबर अजानुबाहू भव्यकायनाथा - दिव्यकायनाथा ॥ धृ॥
+  - refrain: false
+    text: |
+      हृदय निरांजनी शुद्ध प्रेमघृती, भावांच्या वाती ।
+      भजनानंदे प्रकाश देऊनी उजळल्या ज्योती ॥ १॥
+  - refrain: false
+    text: |
+      सर्वस्वार्पण नैवेद्याशी ठेविलेचि पुढती ।
+      सन्मति, सद्धृति सतकृति सद्गति प्रसाद द्या हाती ॥ २॥

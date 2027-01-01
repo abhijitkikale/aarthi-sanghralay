@@ -29,3 +29,11 @@ def to_script(text: str, script: str) -> str:
 
     # NFC so converted text matches typed text in search.
     return unicodedata.normalize("NFC", "".join(convert(part) for part in _KEPT.split(text)))
+
+
+def to_latin(text: str) -> str:
+    """Plain English letters for searching only; never shown to the user."""
+    latin = transliterate.process("Devanagari", "IAST", text)
+    return " ".join("".join(
+        c for c in unicodedata.normalize("NFKD", latin) if c.isascii() and (c.isalpha() or c.isspace())
+    ).lower().split())

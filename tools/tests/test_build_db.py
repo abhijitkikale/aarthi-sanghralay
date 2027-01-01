@@ -53,7 +53,7 @@ def add_override(root, script, verified, verses="[]"):
 def test_content_json_shape(sample_root, made):
     marathi = made()["sample-marathi"]
     assert set(marathi) == {"id", "title", "roman_title", "aliases", "deity",
-                            "language", "source", "festivals", "texts"}
+                            "language", "source", "festivals", "latin", "texts"}
     assert list(marathi["texts"]) == ["Deva"]
     assert marathi["texts"]["Deva"]["verses"] == [
         {"text": "नमूना ओळ एक", "refrain": True}, {"text": "नमूना ओळ दोन", "refrain": False}]
@@ -180,3 +180,16 @@ def test_command_line_reports_errors(sample_root, capsys):
     edit(sample_root, "sample-marathi.yaml", "deity: ganesha", "deity: nobody")
     assert main(["--root", str(sample_root)]) == 1
     assert "sample-marathi.yaml" in capsys.readouterr().err
+
+
+def test_each_aarti_carries_its_words_in_english_letters_for_search(sample_root):
+    build(sample_root)
+    for aarti in content(sample_root)["aartis"]:
+        assert aarti["latin"] and aarti["latin"].isascii()
+
+
+def test_a_deity_may_have_a_marathi_name(sample_root):
+    deities = sample_root / "content" / "deities.yaml"
+    deities.write_text(deities.read_text(encoding="utf-8").replace("name: Shiva,", 'name: Shiva, mr: "शंकर",'), encoding="utf-8")
+    build(sample_root)
+    assert {d.get("mr") for d in content(sample_root)["deities"]} >= {"शंकर"}

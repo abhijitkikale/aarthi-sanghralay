@@ -1,0 +1,29 @@
+id: swami-samarth-jay-jay
+title: "श्री स्वामी समर्थांची आरती"
+roman_title: Jai Jai Sadguru Swami Samartha
+aliases: [swami samarth aarti, akkalkot swami]
+deity: swami-samarth
+language: mr
+script: Deva
+festivals: []
+source: "नित्यउपासना (सद्गुरू श्री स्वामी समर्थ सेवाभावी संस्था, डोंबिवली, द्वितीय आवृत्ती 2012), आरती विभाग; supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय जय सद्गुरू स्वामी समर्था आरती करू गुरूवर्या रे ।
+      अगाध महिमा तव चरणांचा वर्णाया मती देया रे ॥ धृ॥
+  - refrain: false
+    text: |
+      अक्कलकोटी वास करूनिया दाविली अघटीत चर्या रे ।
+      लीला पाशे बध्द करूनिया, तोडीले भवभया रे ॥ १॥
+  - refrain: false
+    text: |
+      यवने पुशिले स्वामि कहाँ हैं ।
+      अक्कलकोटी पहा रे ।
+      समाधिसुख ते भोगुनी बोले, धन्य स्वामीवर्या रे ॥ २॥
+  - refrain: false
+    text: |
+      जाणसि मनिचे सर्व समर्था विनवू किती भवहरा रे ।
+      इतुके देई दीनदयाळा नच तव पद अंतरा रे ॥ ३॥

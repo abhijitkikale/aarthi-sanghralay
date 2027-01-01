@@ -1,0 +1,34 @@
+id: narayan-ovalu
+title: "श्री नारायणाची आरती"
+roman_title: Ovalu Narayan
+aliases: [narayan aarti]
+deity: vishnu
+language: mr
+script: Deva
+festivals: []
+source: "नित्यउपासना (सद्गुरू श्री स्वामी समर्थ सेवाभावी संस्था, डोंबिवली, द्वितीय आवृत्ती 2012), आरती विभाग; supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      ओवाळू नारायण ।
+      शुद्ध ज्योति पंचप्राण ॥ धृ॥
+  - refrain: false
+    text: |
+      श्यामलांग वत्सलांच्छन ।
+      शंख पद्म करि जाण ।
+      वैजयंती पीतवसन ।
+      गदा शोभे सुदर्शन ॥ १॥
+  - refrain: false
+    text: |
+      मुकुट कौस्तुभरत्न ।
+      मकराकृत कुंडल शुभ्र कर्ण ।
+      हृदय सिंहासनी ।
+      विराजला जगज्जीवन ॥ २॥
+  - refrain: false
+    text: |
+      हरपवी देहभान ।
+      नित्य घडो तव चिंतन ।
+      दास तव चरणी लीन ।
+      दावी याच देही ध्यान ॥ ३॥

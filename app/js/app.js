@@ -1,7 +1,7 @@
 import { route, listFor } from "./content.js";
-import { readSize, writeSize, stepSize, readFavourites, writeFavourites, readSound, writeSound } from "./prefs.js";
+import { readSize, writeSize, stepSize, readLists, writeLists, readLang, writeLang, readSound, writeSound } from "./prefs.js";
 import { homeView, listView, deitiesView, readerView, favouritesView, sharedView, icon } from "./views.js";
-import { S } from "./strings.js";
+import { S, both, getLang, setLang } from "./strings.js";
 import { startNotices } from "./notices.js";
 import { playShankh, stopShankh } from "./shankh.js";
 
@@ -17,12 +17,19 @@ try {
 let size = readSize(storage);
 let lock;
 let lastList = "#/list"; // where the reader's back arrow goes
-let favourites = readFavourites(storage);
+let lists = readLists(storage);
+let openList = lists[0].id;
 const fav = {
-  list: () => favourites,
-  save(list) {
-    favourites = list;
-    writeFavourites(storage, list);
+  lists: () => lists,
+  // the playlist shown on the Favourites screen
+  current: () => (lists.some((l) => l.id === openList) ? openList : lists[0].id),
+  list: () => lists.find((l) => l.id === fav.current()).ids,
+  select(id) {
+    openList = id;
+  },
+  update(next) {
+    lists = next;
+    writeLists(storage, next);
   },
 };
 
@@ -41,7 +48,7 @@ const sound = {
 function sequence(id) {
   const [, view, deity] = lastList.split("/");
   const ids = view === "favourites"
-    ? favourites.filter((x) => content.aartis.some((a) => a.id === x))
+    ? fav.list().filter((x) => content.aartis.some((a) => a.id === x))
     : listFor(content, deity).map((a) => a.id);
   // opened from search or a link, or just un-starred: fall back to the full list
   return ids.includes(id) ? ids : listFor(content, null).map((a) => a.id);
@@ -91,16 +98,17 @@ function show(moveFocus) {
   const to = route(location.hash, content);
   if (to.view === "list" || to.view === "favourites") lastList = location.hash;
   const views = {
-    home: () => homeView(content, fav, sound),
+    home: () => homeView(content, fav, sound, switchLang),
     list: () => listView(content, to.deity, fav),
     favourites: () => favouritesView(content, fav, redraw),
-    shared: () => sharedView(content, to.ids, to.unknown, fav),
+    shared: () => sharedView(content, to.ids, to.unknown, to.name, fav),
     deities: () => deitiesView(content),
     reader: () => readerView(content, to.aarti, lastList, changeSize, fav, sequence(to.aarti.id), go),
   };
   main.replaceChildren(...views[to.view]());
   main.dataset.view = to.view;
-  document.title = to.view === "home" ? S.app : `${main.querySelector("h1").textContent} · ${S.app}`;
+  document.title = to.view === "home" ? S("app") : `${main.querySelector("h1").firstChild.textContent} · ${S("app")}`;
+  for (const other of document.querySelectorAll("dialog")) other.remove();
   const tab = { home: "home", list: "aartis", deities: "aartis", reader: "aartis", favourites: "favourites", shared: "favourites" }[to.view];
   for (const link of document.querySelectorAll(".tabs a")) {
     if (link.dataset.tab === tab) link.setAttribute("aria-current", "page");
@@ -112,19 +120,19 @@ function show(moveFocus) {
 }
 
 function tabs() {
-  const tab = (name, label, id, href) => {
+  const tab = (name, key, id, href) => {
     const node = document.createElement(href ? "a" : "span");
     node.className = href ? "tab" : "tab off";
     if (href) node.href = href;
     else node.setAttribute("aria-disabled", "true");
     node.dataset.tab = id;
-    node.setAttribute("aria-label", href ? label : `${label}, ${S.soon}`);
+    node.setAttribute("aria-label", href ? both(key) : `${both(key)}, ${S("soon")}`);
     node.append(icon(name));
     return node;
   };
   document.querySelector(".tabs").replaceChildren(
-    tab("home", S.home, "home", "#/"), tab("calendar", S.calendar, "calendar"), tab("book", S.aartis, "aartis", "#/list"),
-    tab("star", S.favourites, "favourites", "#/favourites"), tab("gear", S.settings, "settings"));
+    tab("home", "home", "home", "#/"), tab("calendar", "calendar", "calendar"), tab("book", "aartis", "aartis", "#/list"),
+    tab("star", "favourites", "favourites", "#/favourites"), tab("gear", "settings", "settings"));
 }
 
 // Draws the same screen again without losing the place in it.
@@ -134,14 +142,20 @@ function redraw() {
   window.scrollTo(0, y);
 }
 
-// Shows the new screen with a page turning, where the phone can.
+// Slides or fades to the new screen, where the phone can.
+const DEPTH = { home: 0, list: 1, deities: 1, favourites: 1, shared: 1, reader: 2 };
+let moves = 0;
 function changed() {
-  const direction = turning;
+  const step = DEPTH[route(location.hash, content).view] - DEPTH[main.dataset.view];
+  const direction = turning || (step > 0 ? "forward" : step < 0 ? "back" : "fade");
   turning = "";
-  if (!direction || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return show(true);
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return show(true);
+  const mine = ++moves;
   root.dataset.turn = direction;
   window.scrollTo(0, 0);
-  document.startViewTransition(() => show(true)).finished.finally(() => delete root.dataset.turn);
+  document.startViewTransition(() => show(true)).finished.finally(() => {
+    if (mine === moves) delete root.dataset.turn;
+  });
 }
 
 // A sideways swipe on an aarti: leftwards for the next one, rightwards for the one before.
@@ -154,13 +168,28 @@ function swipes() {
     const [dx, dy] = [e.clientX - from[0], e.clientY - from[1]];
     from = null;
     if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    main.querySelector(`.turner [aria-label="${dx < 0 ? S.next : S.previous}"]`)?.click();
+    main.querySelector(`.turner [data-go="${dx < 0 ? "next" : "prev"}"]`)?.click();
   });
 }
 
-async function start() {
-  startNotices(document.getElementById("notices"), storage, () => main.dataset.view === "home");
+// Marathi or English as the main language of the screens; aarti text does not change.
+let refreshNotices = () => {};
+function applyLang(lang) {
+  setLang(lang);
+  root.lang = getLang();
+  document.querySelector(".tabs").setAttribute("aria-label", both("sections"));
   tabs();
+}
+function switchLang() {
+  applyLang(getLang() === "mr" ? "en" : "mr");
+  writeLang(storage, getLang());
+  redraw();
+  refreshNotices();
+}
+
+async function start() {
+  applyLang(readLang(storage));
+  refreshNotices = startNotices(document.getElementById("notices"), storage, () => main.dataset.view === "home");
   applySize();
   try {
     const response = await fetch("content.json");
@@ -169,7 +198,7 @@ async function start() {
   } catch {
     const note = document.createElement("p");
     note.className = "note";
-    note.textContent = S.failed;
+    note.textContent = S("failed");
     main.replaceChildren(note);
     return;
   }

@@ -1,0 +1,28 @@
+id: datta-anasuyatmaja
+title: "श्री दत्तात्रेयांची आरती"
+roman_title: Jai Anasuyatmaja Shri Dattatreya
+aliases: [dattatreya aarti, datta aarti]
+deity: datta
+language: mr
+script: Deva
+festivals: []
+source: "नित्यउपासना (सद्गुरू श्री स्वामी समर्थ सेवाभावी संस्था, डोंबिवली, द्वितीय आवृत्ती 2012), आरती विभाग; supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय अनसुयात्मज श्री दत्तात्रेय आरती अवधूता ।
+      सिद्ध मुकुटमणि ब्रह्मज्ञानी सुरनरभ्रमहर्ता ॥ धृ॥
+  - refrain: false
+    text: |
+      मदनमनोहर ध्यान दिगंबर शमवी मम चित्ता ।
+      चरणि पादुका कटी मेखला जटामुकुट माथा ॥ १॥
+  - refrain: false
+    text: |
+      पुराण पुरुषोत्तम, त्वा धरिले अगणित अवतारा ।
+      श्रीपाद श्रीवल्लभ नृसिंहसरस्वती दातारा ॥ २॥
+  - refrain: false
+    text: |
+      मूढमति अति पतित दीन परि आलो शरण तुला ।
+      कृपामृते निजस्वरूपी रमवूनी उध्दरी दासाला ॥ ३॥

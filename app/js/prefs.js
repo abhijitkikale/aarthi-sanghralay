@@ -54,6 +54,23 @@ export function move(list, from, to) {
   return next;
 }
 
+// The main language of the screens: Marathi unless the user chose English.
+export function readLang(storage) {
+  try {
+    return storage.getItem("aarti.lang") === "en" ? "en" : "mr";
+  } catch {
+    return "mr";
+  }
+}
+
+export function writeLang(storage, lang) {
+  try {
+    storage.setItem("aarti.lang", lang);
+  } catch {
+    // not remembered
+  }
+}
+
 // The opening shankh: on unless the user switched it off.
 export function readSound(storage) {
   try {
@@ -70,3 +87,43 @@ export function writeSound(storage, on) {
     // not remembered
   }
 }
+
+// The user's playlists: [{ id, name, ids }], always at least one.
+const LISTS = "aarti.playlists";
+export const FIRST_LIST = "माझी आवडती";
+
+const clean = (name) => String(name ?? "").trim().slice(0, 40);
+const unique = (ids) => [...new Set(ids.filter((x) => typeof x === "string"))];
+
+export function readLists(storage) {
+  try {
+    const lists = JSON.parse(storage.getItem(LISTS))
+      .filter((l) => typeof l?.id === "string" && typeof l.name === "string" && Array.isArray(l.ids))
+      .map((l) => ({ id: l.id, name: l.name, ids: unique(l.ids) }));
+    if (lists.length) return lists;
+  } catch {
+    // nothing saved yet, or not readable
+  }
+  // the single list of earlier versions; it stays where it was, untouched
+  return [{ id: "l1", name: FIRST_LIST, ids: readFavourites(storage) }];
+}
+
+export function writeLists(storage, lists) {
+  try {
+    storage.setItem(LISTS, JSON.stringify(lists));
+  } catch {
+    // not saved; the lists still work until the app is closed
+  }
+}
+
+export function addList(lists, name, ids = []) {
+  const id = `l${1 + Math.max(0, ...lists.map((l) => Number(l.id.slice(1)) || 0))}`;
+  return { id, lists: [...lists, { id, name: clean(name) || `यादी ${lists.length + 1}`, ids: unique(ids) }] };
+}
+
+const change = (lists, id, what) => lists.map((l) => (l.id === id ? { ...l, ...what(l) } : l));
+export const renameList = (lists, id, name) => change(lists, id, (l) => ({ name: clean(name) || l.name }));
+export const setIds = (lists, id, ids) => change(lists, id, () => ({ ids: unique(ids) }));
+export const toggleIn = (lists, id, aarti) => change(lists, id, (l) => ({ ids: toggle(l.ids, aarti) }));
+export const removeList = (lists, id) => (lists.length > 1 ? lists.filter((l) => l.id !== id) : lists);
+export const inAny = (lists, aarti) => lists.some((l) => l.ids.includes(aarti));

@@ -1,0 +1,28 @@
+id: ganpati-omkara
+title: "श्री गणपतीची आरती"
+roman_title: Ovalu Aarti Shri Ganpati Omkara
+aliases: [ganpati omkar aarti]
+deity: ganesha
+language: mr
+script: Deva
+festivals: []
+source: "नित्यउपासना (सद्गुरू श्री स्वामी समर्थ सेवाभावी संस्था, डोंबिवली, द्वितीय आवृत्ती 2012), आरती विभाग; supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      ओवाळू आरती श्री गणपति ओंकारा ।
+      औटमात्रा कोटीसूर्यसम प्रभाकरा ॥ धृ॥
+  - refrain: false
+    text: |
+      बिंदुरूपे अचल अभय निर्गुण निराकारा ।
+      योगमाया अर्धमात्रा विचरी भवपसारा ॥ १॥
+  - refrain: false
+    text: |
+      पीतवर्ण अकारमात्रा ब्रह्मसृजकारा ।
+      उकार जीमूतवर्ण रक्षसी अखिल चराचरा ॥ २॥
+  - refrain: false
+    text: |
+      लीन करिसी रक्तवर्ण तू सकल जगमकारा ।
+      अनन्यशरणांगत या दासा तव पदी दे थारा ॥ ३॥

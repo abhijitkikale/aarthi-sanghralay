@@ -1,0 +1,35 @@
+id: datta-gurusi
+title: "श्री दत्तात्रेयांची आरती"
+roman_title: Aarti Ovalu Shri Gurusi
+aliases: [guru datta aarti]
+deity: datta
+language: mr
+script: Deva
+festivals: []
+source: "नित्यउपासना (सद्गुरू श्री स्वामी समर्थ सेवाभावी संस्था, डोंबिवली, द्वितीय आवृत्ती 2012), आरती विभाग; supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      आरती ओवाळू श्री गुरूसी ।
+      ब्रह्मा विष्णु महेशासी ॥ धृ॥
+  - refrain: false
+    text: |
+      दिधले आत्मज्ञान जगती ।
+      म्हणूनि श्री दत्त तुज म्हणती ।
+      ब्रह्मारूपे जग सृजसी ।
+      विष्णु तूचि प्रतिपाळिसी ।
+      हर हरिसी भार ।
+      उतरविसी पार ।
+      देऊनि आत्मज्ञान प्रणति ।
+      किती तव स्मरणे जगी तरती ॥ १॥
+  - refrain: false
+    text: |
+      निर्गुण चित्घन वस्तुसी ।
+      अत्रिअनसुयात्मज म्हणती ।
+      लीला दावूनी उध्दरसी ।
+      मानवदेहा जरी धरिसी ।
+      परि नससि देह, हाचि संदेह ।
+      हृदयी असून ही मूर्ती ।
+      जाणीव लोपली अंधमती ॥ २॥

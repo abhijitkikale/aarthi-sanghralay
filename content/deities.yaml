@@ -1,12 +1,13 @@
-- {id: ganesha, name: Ganesha, sort_order: 1}
-- {id: shiva, name: Shiva, sort_order: 2}
-- {id: vishnu, name: Vishnu, sort_order: 3}
-- {id: rama, name: Rama, sort_order: 4}
-- {id: krishna, name: Krishna, sort_order: 5}
-- {id: vitthala, name: Vitthala, sort_order: 6}
-- {id: datta, name: Datta, sort_order: 7}
-- {id: devi, name: Devi, sort_order: 8}
-- {id: hanuman, name: Hanuman, sort_order: 9}
-- {id: shani, name: Shani, sort_order: 10}
-- {id: sant, name: Saints, sort_order: 11}
-- {id: other, name: Other, sort_order: 12}
+- {id: ganesha, name: Ganesha, mr: "गणपती", sort_order: 1}
+- {id: shiva, name: Shiva, mr: "शंकर", sort_order: 2}
+- {id: vishnu, name: Vishnu, mr: "विष्णू", sort_order: 3}
+- {id: rama, name: Rama, mr: "राम", sort_order: 4}
+- {id: krishna, name: Krishna, mr: "कृष्ण", sort_order: 5}
+- {id: vitthala, name: Vitthala, mr: "विठ्ठल", sort_order: 6}
+- {id: datta, name: Datta, mr: "दत्त", sort_order: 7}
+- {id: swami-samarth, name: Swami Samarth, mr: "स्वामी समर्थ", sort_order: 8}
+- {id: devi, name: Devi, mr: "देवी", sort_order: 9}
+- {id: hanuman, name: Hanuman, mr: "हनुमान", sort_order: 10}
+- {id: shani, name: Shani, mr: "शनी", sort_order: 11}
+- {id: sant, name: Saints, mr: "संत", sort_order: 12}
+- {id: other, name: Other, mr: "इतर", sort_order: 13}

@@ -1,0 +1,46 @@
+id: mahalakshmi-karveer
+title: "श्री महालक्ष्मी आरती"
+roman_title: Jai Devi Jai Mahalakshmi
+aliases: [mahalaxmi aarti, karveer mahalakshmi]
+deity: devi
+language: mr
+script: Deva
+festivals: []
+source: "Screenshot of a Mahalakshmi aarti (Mahalaxmi.jpeg) supplied by the owner"
+licence: public-domain     # traditional devotional text, added at the owner's request
+verified: true             # compared with the source by Claude at the owner's request
+verses:
+  - refrain: true
+    text: |
+      जय देवी जय देवी जय महालक्ष्मी ।
+      वससी व्यापकरुपे तू स्थूलसूक्ष्मी ॥ धृ॥
+  - refrain: false
+    text: |
+      करवीरपुरवासिनी सुरवरमुनिमाता ।
+      पुरहरवरदायिनी मुरहरप्रियकान्ता ।
+      कमलाकारें जठरी जन्मविला धाता ।
+      सहस्त्रवदनी भूधर न पुरे गुण गातां ॥ १॥
+  - refrain: false
+    text: |
+      मातुलिंग गदा खेटक रविकिरणीं ।
+      झळके हाटकवाटी पीयुषरसपाणी ।
+      माणिकरसना सुरंगवसना मृगनयनी ।
+      शशिकरवदना राजस मदनाची जननी ॥ २॥
+  - refrain: false
+    text: |
+      तारा शक्ति अगम्या शिवभजकां गौरी ।
+      सांख्य म्हणती प्रकृती निर्गुण त्रिर्धारी ।
+      गायत्री निजबीजा निगमागम सारी ।
+      भ्रगटे पद्मावती निजधर्माचारी ॥ ३॥
+  - refrain: false
+    text: |
+      अमृतभरिते सरिते अधदुरितें वारीं ।
+      मारी दुर्घट असुरां भवदुस्तर तारीं ।
+      वारी मायापटल प्रणमत परिवारी ।
+      हें रूप चिद्रूप दावी निर्धारी ॥ ४॥
+  - refrain: false
+    text: |
+      चतुराननें कुश्चित कर्माच्या ओळी ।
+      लिहिल्या असतिल माते माझे निजभाळीं ।
+      पुसोनि चरणांतळी पदसुमने क्षाळी ।
+      मुक्तेश्वर नागर क्षीरसागरबाळी ॥ ५॥

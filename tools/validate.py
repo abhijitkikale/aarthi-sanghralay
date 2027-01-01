@@ -39,6 +39,7 @@ class Deity:
     id: str
     name: str
     sort_order: int
+    mr: str = ""
 
 
 @dataclass
@@ -143,7 +144,7 @@ def load_content(content_dir: Path):
     try:
         for d in _read_yaml(content_dir / "deities.yaml") or []:
             deities.append(Deity(
-                _typed(d, "id", str), nfc(_typed(d, "name", str)), _typed(d, "sort_order", int)))
+                _typed(d, "id", str), nfc(_typed(d, "name", str)), _typed(d, "sort_order", int), nfc(str(d.get("mr", "")))))
     except (OSError, ValueError, TypeError, yaml.YAMLError) as error:
         errors.append(f"deities.yaml: {error}")
     for path in sorted((content_dir / "aartis").glob("*")):
